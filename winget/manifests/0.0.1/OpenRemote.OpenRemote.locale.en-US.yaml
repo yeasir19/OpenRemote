@@ -1,0 +1,46 @@
+# Created as a template for microsoft/winget-pkgs submission
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.9.0.schema.json
+
+PackageIdentifier: OpenRemote.OpenRemote
+PackageVersion: 0.0.1
+PackageLocale: en-US
+Publisher: OpenRemote
+PublisherUrl: https://github.com/yeasir19/OpenRemote
+PublisherSupportUrl: https://github.com/yeasir19/OpenRemote/issues
+PrivacyUrl: https://github.com/yeasir19/OpenRemote/blob/main/PRIVACY.md
+Author: OpenRemote Contributors
+PackageName: OpenRemote
+PackageUrl: https://github.com/yeasir19/OpenRemote
+License: MIT
+LicenseUrl: https://github.com/yeasir19/OpenRemote/blob/main/LICENSE
+Copyright: Copyright (c) 2026 OpenRemote Contributors
+ShortDescription: Free, open-source local Wi-Fi Windows PC remote control with TrackPad, Keyboard, Live Screen, Media, Files, and System Monitor.
+Description: |-
+  OpenRemote turns your phone or browser into a zero-cloud Windows PC remote control over local Wi-Fi.
+  It features a unified tabbed dark desktop control panel with branded QR code pairing, System Tray controls,
+  multi-device session management, optional PIN/user authentication (PBKDF2-SHA256), and optional self-signed HTTPS.
+  The installable PWA mobile client includes a TrackPad, full PC keyboard (with smart Win key), live MJPEG multi-monitor
+  screen preview with pan/zoom and touch-click, media controls with Now-Playing detection, file browser, installed app
+  launcher, Wake-on-LAN, clipboard sync, and system monitor with motherboard/BIOS specs and running app killer.
+Moniker: openremote
+Tags:
+- remote-control
+- touchpad
+- trackpad
+- keyboard
+- wifi
+- lan
+- pwa
+- screen-preview
+- media-remote
+- wake-on-lan
+- windows
+- open-source
+ReleaseNotesUrl: https://github.com/yeasir19/OpenRemote/releases/tag/v0.0.1
+Documentations:
+- DocumentLabel: README
+  DocumentUrl: https://github.com/yeasir19/OpenRemote#readme
+- DocumentLabel: Security Policy
+  DocumentUrl: https://github.com/yeasir19/OpenRemote/blob/main/SECURITY.md
+ManifestType: defaultLocale
+ManifestVersion: 1.9.0

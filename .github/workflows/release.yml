@@ -1,0 +1,66 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build & Run Unit & Integration Tests
+        run: |
+          dotnet build OpenRemote.sln -c Release
+          dotnet run --project tests\OpenRemote.Tests\OpenRemote.Tests.csproj -c Release --no-build
+
+      - name: Ensure Inno Setup 6 is installed
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup --no-progress -y
+          }
+
+      - name: Build Self-Contained Installers (x64 & x86)
+        shell: pwsh
+        run: .\scripts\Build-Installer.ps1 -Mode Full -Arch All
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          generate_release_notes: true
+          files: |
+            dist/OpenRemote-Setup-x64.exe
+            dist/OpenRemote-Setup-x64.exe.sha256
+            dist/OpenRemote-Setup-x86.exe
+            dist/OpenRemote-Setup-x86.exe.sha256
+
+      - name: Check WinGet PAT Secret
+        id: check_winget
+        shell: pwsh
+        env:
+          WINGET_TOKEN: ${{ secrets.WINGET_TOKEN }}
+        run: |
+          $hasToken = -not [string]::IsNullOrWhiteSpace($env:WINGET_TOKEN)
+          "has_token=$($hasToken.ToString().ToLowerInvariant())" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+
+      - name: Publish Update to WinGet
+        if: steps.check_winget.outputs.has_token == 'true'
+        uses: vedantmgoyal9/winget-releaser@main
+        with:
+          identifier: 'OpenRemote.OpenRemote'
+          installers-regex: '^OpenRemote-Setup-(x64|x86)\.exe$'
+          token: ${{ secrets.WINGET_TOKEN }}

@@ -1,0 +1,19 @@
+{
+  "name": "OpenRemote",
+  "short_name": "OpenRemote",
+  "description": "Free local Wi-Fi Windows PC remote control app",
+  "start_url": "/client/",
+  "scope": "/client/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#11131d",
+  "theme_color": "#11131d",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

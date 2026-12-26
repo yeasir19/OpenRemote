@@ -1,0 +1,63 @@
+name: Bug Report
+description: Report a crash, TrackPad/keyboard input issue, QR pairing problem, or UI bug
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Tip: You can copy recent logs from the **Logs -> Copy Logs** button inside OpenRemote.
+  - type: input
+    id: version
+    attributes:
+      label: OpenRemote Version
+      description: Check the About overlay or sidebar footer (e.g. v0.0.1)
+      placeholder: "v0.0.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: installer_type
+    attributes:
+      label: Installer / Build Type
+      options:
+        - OpenRemote-Setup-x64.exe (Full Standalone)
+        - OpenRemote-Setup-x64-Slim.exe (Slim / .NET 10 Runtime)
+        - OpenRemote-Setup-x86.exe (Full Standalone)
+        - OpenRemote-Setup-x86-Slim.exe (Slim / .NET 10 Runtime)
+        - Built from Source
+    validations:
+      required: true
+  - type: input
+    id: windows_version
+    attributes:
+      label: Windows Version
+      placeholder: "Windows 11 Pro 24H2 (x64)"
+    validations:
+      required: true
+  - type: input
+    id: client_device
+    attributes:
+      label: Phone / Browser Client (Optional)
+      placeholder: "Android 15 / Chrome 131"
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Open OpenRemote...
+        2. Scan QR / open /client...
+        3. See error...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Logs (Optional — never paste PINs or passwords)
+      render: text

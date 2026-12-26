@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="..\..\src\OpenRemote.Core\OpenRemote.Core.csproj" />
+    <ProjectReference Include="..\..\src\OpenRemote.Server\OpenRemote.Server.csproj" />
+  </ItemGroup>
+</Project>

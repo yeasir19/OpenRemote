@@ -1,0 +1,1052 @@
+<Window x:Class="OpenRemote.Server.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="OpenRemote"
+        Width="1120"
+        Height="760"
+        MinWidth="820"
+        MinHeight="560"
+        Background="{StaticResource BgBrush}"
+        Foreground="{StaticResource TextBrush}"
+        WindowStartupLocation="CenterScreen"
+        PreviewKeyDown="OnWindowPreviewKeyDown"
+        Icon="/Assets/app.ico">
+  <Window.Resources>
+    <!-- Subtle link button -->
+    <Style TargetType="Button" x:Key="SubtleLinkBtn">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="10,6"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="bd" Property="Background" Value="{StaticResource Surface2Brush}"/>
+                <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="bd" Property="Opacity" Value="0.75"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Colorful Sidebar Navigation Item (height 38 uniform) -->
+    <Style TargetType="RadioButton" x:Key="NavTab">
+      <Setter Property="Height" Value="38"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="12,0"/>
+      <Setter Property="Margin" Value="0,0,0,4"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="FontWeight" Value="Medium"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="bd" Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="8" Padding="{TemplateBinding Padding}">
+              <Grid>
+                <Border x:Name="indicator" Width="3.5" CornerRadius="2" HorizontalAlignment="Left" Margin="-10,7,0,7" Visibility="Collapsed">
+                  <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                      <GradientStop Color="#38BDF8" Offset="0"/>
+                      <GradientStop Color="#818CF8" Offset="1"/>
+                    </LinearGradientBrush>
+                  </Border.Background>
+                </Border>
+                <ContentPresenter VerticalAlignment="Center"/>
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="bd" Property="Background" Value="#21263A"/>
+                <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+              </Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="bd" Property="Background">
+                  <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                      <GradientStop Color="#2B2E59" Offset="0"/>
+                      <GradientStop Color="#1F2442" Offset="1"/>
+                    </LinearGradientBrush>
+                  </Setter.Value>
+                </Setter>
+                <Setter TargetName="bd" Property="BorderBrush" Value="#4B52A3"/>
+                <Setter TargetName="indicator" Property="Visibility" Value="Visible"/>
+                <Setter Property="Foreground" Value="#F5F7FF"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Sidebar Action Button (matches NavTab dimensions & visual style for Exit/About) -->
+    <Style TargetType="Button" x:Key="SidebarNavBtn">
+      <Setter Property="Height" Value="38"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="12,0"/>
+      <Setter Property="Margin" Value="0,0,0,4"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="FontWeight" Value="Medium"/>
+      <Setter Property="HorizontalContentAlignment" Value="Left"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="bd" Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="8" Padding="{TemplateBinding Padding}">
+              <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="bd" Property="Background" Value="#21263A"/>
+                <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="bd" Property="Opacity" Value="0.78"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="Button" x:Key="SidebarExitBtn" BasedOn="{StaticResource SidebarNavBtn}">
+      <Setter Property="Foreground" Value="#FDA4AF"/>
+      <Setter Property="Background" Value="#251722"/>
+      <Setter Property="BorderBrush" Value="#4C2234"/>
+      <Style.Triggers>
+        <Trigger Property="IsMouseOver" Value="True">
+          <Setter Property="Background" Value="#3D1C2B"/>
+          <Setter Property="BorderBrush" Value="#BE123C"/>
+          <Setter Property="Foreground" Value="#FFE4E6"/>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+
+    <!-- Crisp Wrapping Tooltip -->
+    <Style TargetType="ToolTip">
+      <Setter Property="Background" Value="#22263A"/>
+      <Setter Property="Foreground" Value="#F5F7FF"/>
+      <Setter Property="BorderBrush" Value="#434C73"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="10,7"/>
+      <Setter Property="FontSize" Value="11.5"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ToolTip">
+            <Border Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="7"
+                    Padding="{TemplateBinding Padding}"
+                    MaxWidth="280">
+              <TextBlock Text="{TemplateBinding Content}"
+                         TextWrapping="Wrap"
+                         Foreground="{TemplateBinding Foreground}"
+                         FontSize="{TemplateBinding FontSize}"
+                         LineHeight="16"/>
+            </Border>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Tiny '?' Help Tooltip Badge -->
+    <Style TargetType="Border" x:Key="HelpDot">
+      <Setter Property="Width" Value="15"/>
+      <Setter Property="Height" Value="15"/>
+      <Setter Property="CornerRadius" Value="7.5"/>
+      <Setter Property="Background" Value="#282E47"/>
+      <Setter Property="BorderBrush" Value="#434C75"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Margin" Value="6,0,0,0"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="Cursor" Value="Help"/>
+      <Setter Property="ToolTipService.InitialShowDelay" Value="100"/>
+      <Setter Property="ToolTipService.ShowDuration" Value="15000"/>
+    </Style>
+
+    <Style TargetType="TextBlock" x:Key="HelpDotText">
+      <Setter Property="Text" Value="?"/>
+      <Setter Property="FontSize" Value="9.5"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Foreground" Value="#A5B4FC"/>
+      <Setter Property="HorizontalAlignment" Value="Center"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <!-- Colored Section Heading -->
+    <Style TargetType="TextBlock" x:Key="SectionLabel">
+      <Setter Property="FontSize" Value="10.5"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Foreground" Value="{StaticResource AccentLightBrush}"/>
+      <Setter Property="Margin" Value="0,0,0,8"/>
+    </Style>
+
+    <!-- Capsule Pill Badge -->
+    <Style TargetType="Border" x:Key="PillBadge">
+      <Setter Property="Height" Value="22"/>
+      <Setter Property="CornerRadius" Value="11"/>
+      <Setter Property="Padding" Value="10,0"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <!-- Crisp Solid White Logo Frame so colorful cyan/blue logo details pop -->
+    <Style TargetType="Border" x:Key="LogoBadge">
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="CornerRadius" Value="9"/>
+      <Setter Property="Padding" Value="4"/>
+      <Setter Property="Effect">
+        <Setter.Value>
+          <DropShadowEffect Color="#38BDF8" BlurRadius="12" ShadowDepth="0" Opacity="0.28"/>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+
+  <Grid>
+    <!-- Main Window Content (blurred when About or Exit overlay is open) -->
+    <Grid x:Name="MainContentGrid">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="212"/>
+        <ColumnDefinition Width="*"/>
+      </Grid.ColumnDefinitions>
+
+      <!-- Left Navigation Sidebar -->
+      <Border Grid.Column="0" Background="{StaticResource SidebarBrush}" BorderBrush="{StaticResource BorderBrushSubtle}" BorderThickness="0,0,1,0" Padding="12,16,12,12">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+          </Grid.RowDefinitions>
+
+          <!-- Brand with crisp minimalist gradient squircle logo (no white box needed) -->
+          <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="6,2,0,22" VerticalAlignment="Center">
+            <Image Source="/Assets/logo.png" Width="38" Height="38" RenderOptions.BitmapScalingMode="HighQuality"/>
+            <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Open" FontSize="16" FontWeight="Bold" Foreground="{StaticResource TextBrush}"/>
+                <TextBlock Text="Remote" FontSize="16" FontWeight="Bold" Foreground="{StaticResource SkyBrush}"/>
+              </StackPanel>
+              <TextBlock Text="PC Server" FontSize="10.5" Foreground="{StaticResource SubtleTextBrush}" Margin="0,3,0,0"/>
+            </StackPanel>
+          </StackPanel>
+
+          <!-- Navigation Tabs (including About) -->
+          <StackPanel Grid.Row="1">
+            <RadioButton x:Name="NavOverview" Style="{StaticResource NavTab}" IsChecked="True" Checked="OnNavChanged">
+              <StackPanel Orientation="Horizontal">
+                <Path Data="M3,3 L10,3 L10,10 L3,10 Z M14,3 L21,3 L21,10 L14,10 Z M3,14 L10,14 L10,21 L3,21 Z M14,14 L21,14 L21,21 L14,21 Z"
+                      Stroke="#38BDF8" StrokeThickness="1.7" StrokeLineJoin="Round"
+                      Width="16" Height="16" Stretch="Uniform" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                <TextBlock Text="Overview" VerticalAlignment="Center"/>
+              </StackPanel>
+            </RadioButton>
+            <RadioButton x:Name="NavRemotes" Style="{StaticResource NavTab}" Checked="OnNavChanged">
+              <StackPanel Orientation="Horizontal">
+                <Path Data="M6,2 L18,2 A2,2 0 0 1 20,4 L20,20 A2,2 0 0 1 18,22 L6,22 A2,2 0 0 1 4,20 L4,4 A2,2 0 0 1 6,2 Z M12,7 A2,2 0 1 0 12,11 A2,2 0 1 0 12,7 Z M9,15 L15,15 M9,18 L13,18"
+                      Stroke="#A78BFA" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                      Width="16" Height="16" Stretch="Uniform" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                <TextBlock Text="Remotes" VerticalAlignment="Center"/>
+              </StackPanel>
+            </RadioButton>
+            <RadioButton x:Name="NavSettings" Style="{StaticResource NavTab}" Checked="OnNavChanged">
+              <StackPanel Orientation="Horizontal">
+                <Path Data="M12,8 A4,4 0 1 0 12,16 A4,4 0 1 0 12,8 Z M12,2 L12,5 M12,19 L12,22 M2,12 L5,12 M19,12 L22,12 M4.9,4.9 L7,7 M17,17 L19.1,19.1 M19.1,4.9 L17,7 M7,17 L4.9,19.1"
+                      Stroke="#34D399" StrokeThickness="1.7" StrokeStartLineCap="Round"
+                      Width="16" Height="16" Stretch="Uniform" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                <TextBlock Text="Settings" VerticalAlignment="Center"/>
+              </StackPanel>
+            </RadioButton>
+            <RadioButton x:Name="NavLogs" Style="{StaticResource NavTab}" Checked="OnNavChanged">
+              <StackPanel Orientation="Horizontal">
+                <Path Data="M6,2 L14,2 L19,7 L19,20 A2,2 0 0 1 17,22 L6,22 A2,2 0 0 1 4,20 L4,4 A2,2 0 0 1 6,2 Z M8,12 L15,12 M8,16 L13,16"
+                      Stroke="#FBBF24" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeLineJoin="Round"
+                      Width="16" Height="16" Stretch="Uniform" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                <TextBlock Text="Logs" VerticalAlignment="Center"/>
+              </StackPanel>
+            </RadioButton>
+
+            <Border Height="1" Background="{StaticResource BorderBrushSubtle}" Margin="4,8,4,8"/>
+
+            <!-- About as a regular navigation tab (no popup) -->
+            <RadioButton x:Name="NavAbout" Style="{StaticResource NavTab}" Checked="OnNavChanged"
+                         ToolTip="App info, system summary, recent changes, and credits">
+              <StackPanel Orientation="Horizontal">
+                <Path Data="M12,2 A10,10 0 1 0 12,22 A10,10 0 1 0 12,2 Z M12,11 L12,16 M12,8 L12.01,8"
+                      Stroke="#818CF8" StrokeThickness="1.8" StrokeStartLineCap="Round"
+                      Width="16" Height="16" Stretch="Uniform" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                <TextBlock Text="About" VerticalAlignment="Center"/>
+              </StackPanel>
+            </RadioButton>
+          </StackPanel>
+
+          <!-- Sidebar Footer: Version + Matching Exit Button -->
+          <StackPanel Grid.Row="2">
+            <Border Height="1" Background="{StaticResource BorderBrushSubtle}" Margin="4,0,4,10"/>
+            <Button x:Name="ExitSidebarBtn" Click="OnRequestExit" Style="{StaticResource SidebarExitBtn}"
+                    ToolTip="Stop the server and exit OpenRemote">
+              <StackPanel Orientation="Horizontal">
+                <Path Data="M12,3 L12,11 M18.36,6.64 A9,9 0 1 1 5.64,6.64"
+                      Stroke="#FDA4AF" StrokeThickness="1.9" StrokeStartLineCap="Round"
+                      Width="16" Height="16" Stretch="Uniform" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                <TextBlock Text="Exit OpenRemote" VerticalAlignment="Center" FontWeight="SemiBold"/>
+              </StackPanel>
+            </Button>
+            <TextBlock x:Name="FooterVersionText" Text="Version 0.0.1" FontSize="10.5" Foreground="{StaticResource SubtleTextBrush}" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <!-- Right Main Content Area -->
+      <Grid Grid.Column="1">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Clean Flat Top Header Bar -->
+        <Border Grid.Row="0" Background="#141724" BorderBrush="{StaticResource BorderBrushSubtle}" BorderThickness="0,0,0,1" Padding="22,12,22,12">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+              <TextBlock x:Name="PageTitleText" Text="Overview" FontSize="18" FontWeight="Bold" VerticalAlignment="Center"/>
+              <Border x:Name="StatusPill" Margin="12,0,0,0" Height="22" CornerRadius="11" Padding="10,0" Background="#14352B" BorderBrush="#10B981" BorderThickness="1" VerticalAlignment="Center">
+                <TextBlock x:Name="StatusText" Text="Starting..." FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource GreenBrush}" VerticalAlignment="Center"/>
+              </Border>
+            </StackPanel>
+            <!-- Uniform Height=32 Action Controls with Icons & ToolTips -->
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+              <Button x:Name="ToggleServerBtn" Click="OnToggleServer" Style="{StaticResource DarkBtn}" Margin="0,0,8,0" MinWidth="82" ToolTip="Start or stop the Wi-Fi server">
+                <StackPanel Orientation="Horizontal">
+                  <Path x:Name="ToggleServerIcon" Data="M6,6 L18,6 L18,18 L6,18 Z" Fill="{StaticResource RedBrush}" Width="11" Height="11" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                  <TextBlock x:Name="ToggleServerLabel" Text="Stop" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+              <Button Click="OnRestartServer" Style="{StaticResource DarkBtn}" Margin="0,0,8,0" MinWidth="84" ToolTip="Reload server &amp; auto-discovery">
+                <StackPanel Orientation="Horizontal">
+                  <Path Data="M21,12 A9,9 0 1 1 18.3,5.6 M21,3 L21,8 L16,8" Stroke="{StaticResource SkyBrush}" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeLineJoin="Round" Width="13" Height="13" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                  <TextBlock Text="Reload" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+              <Button Click="OnOpenClient" Style="{StaticResource PrimaryBtn}" Padding="13,0" ToolTip="Open the phone remote interface in browser">
+                <StackPanel Orientation="Horizontal">
+                  <Path Data="M14,3 L21,3 L21,10 M10,14 L21,3 M21,14 L21,19 A2,2 0 0 1 19,21 L5,21 A2,2 0 0 1 3,19 L3,5 A2,2 0 0 1 5,3 L10,3"
+                        Stroke="White" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeLineJoin="Round" Width="13" Height="13" Stretch="Uniform" Margin="0,0,7,0" VerticalAlignment="Center"/>
+                  <TextBlock Text="Open Remote" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+            </StackPanel>
+          </Grid>
+        </Border>
+
+        <!-- TAB 1: OVERVIEW -->
+        <ScrollViewer Grid.Row="1" x:Name="TabOverview" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="22,18,22,18">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="1.1*" MinWidth="320"/>
+              <ColumnDefinition Width="14"/>
+              <ColumnDefinition Width="0.9*" MinWidth="260"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Pair a Device -->
+            <Border Grid.Column="0" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrushSubtle}" BorderThickness="1" CornerRadius="12" Padding="18">
+              <StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                  <TextBlock Text="Pair a Device" FontSize="15" FontWeight="SemiBold"/>
+                  <Border Style="{StaticResource HelpDot}" ToolTip="Connect your phone to the same Wi-Fi, then scan the QR code with your phone camera.">
+                    <TextBlock Style="{StaticResource HelpDotText}"/>
+                  </Border>
+                </StackPanel>
+
+                <WrapPanel Margin="0,0,0,12">
+                  <Border Background="White" CornerRadius="10" Padding="6" Width="190" Height="190" Margin="0,0,16,10">
+                    <Image x:Name="QrImage" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+                  </Border>
+                  <StackPanel Width="236" VerticalAlignment="Center">
+                    <TextBlock Text="WI-FI ADDRESS" Style="{StaticResource SectionLabel}"/>
+                    <Grid Margin="0,0,0,14">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="6"/>
+                        <ColumnDefinition Width="Auto"/>
+                      </Grid.ColumnDefinitions>
+                      <TextBox Grid.Column="0" x:Name="ClientUrlBox" IsReadOnly="True" Style="{StaticResource DarkBox}" Foreground="{StaticResource SkyBrush}" FontWeight="SemiBold"/>
+                      <Button Grid.Column="2" x:Name="CopyUrlBtn" Click="OnCopyUrl" Style="{StaticResource IconBtn}" ToolTip="Copy Wi-Fi URL">
+                        <Path Data="M9,9 L19,9 L19,21 L9,21 Z M5,15 L5,3 L15,3" Stroke="{StaticResource TextBrush}" StrokeThickness="1.7" StrokeLineJoin="Round" Width="14" Height="14" Stretch="Uniform"/>
+                      </Button>
+                    </Grid>
+
+                    <TextBlock Text="FIREWALL" Style="{StaticResource SectionLabel}"/>
+                    <TextBlock x:Name="FirewallText" Text="Checking firewall..." FontSize="12" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                    <Button x:Name="FirewallBtn" Content="Allow in Firewall" Click="OnFixFirewall" Style="{StaticResource PrimaryBtn}" HorizontalAlignment="Left" Padding="12,0"
+                            ToolTip="Adds Windows Firewall rules so phones on your private Wi-Fi can reach this PC."/>
+                  </StackPanel>
+                </WrapPanel>
+
+                <Border Height="1" Background="{StaticResource BorderBrushSubtle}" Margin="0,4,0,12"/>
+                <TextBlock Text="NETWORK ADAPTER" Style="{StaticResource SectionLabel}" Margin="0,0,0,4"/>
+                <TextBlock x:Name="AdaptersText" Text="Detecting Wi-Fi..." FontSize="12" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"/>
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0" VerticalAlignment="Center">
+                  <TextBlock Text="WoL MAC:" FontSize="11" Foreground="{StaticResource SubtleTextBrush}" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                  <TextBlock x:Name="MacText" Text="" FontSize="11.5" Foreground="{StaticResource SkyBrush}" FontFamily="Consolas" VerticalAlignment="Center"/>
+                  <Border Style="{StaticResource HelpDot}" ToolTip="How to use Wake-on-LAN (WoL):&#10;1. Enable 'Wake on LAN / Power On By PCI-E' in your PC BIOS/UEFI.&#10;2. Connect this PC via Ethernet cable (most Wi-Fi cards do not support WoL).&#10;3. Copy this MAC address and keep your phone on the same LAN.&#10;4. When PC is sleeping/off, tap 'Wake PC' in Power &amp; Screen on your phone.">
+                    <TextBlock Style="{StaticResource HelpDotText}"/>
+                  </Border>
+                  <Button x:Name="CopyMacBtn" Click="OnCopyMac" Style="{StaticResource RowIconBtn}" Margin="8,0,0,0" Visibility="Collapsed" ToolTip="Copy MAC address">
+                    <Path Data="M9,9 L19,9 L19,21 L9,21 Z M5,15 L5,3 L15,3" Stroke="{StaticResource TextBrush}" StrokeThickness="1.7" StrokeLineJoin="Round" Width="12" Height="12" Stretch="Uniform"/>
+                  </Button>
+                </StackPanel>
+              </StackPanel>
+            </Border>
+
+            <!-- Right Column: PC Snapshot (top) + Devices (bottom, stretches to match Pair a Device height!) -->
+            <Grid Grid.Column="2">
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="14"/>
+                <RowDefinition Height="*"/>
+              </Grid.RowDefinitions>
+
+              <Border Grid.Row="0" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrushSubtle}" BorderThickness="1" CornerRadius="12" Padding="16">
+                <StackPanel>
+                  <TextBlock Text="PC Snapshot" FontSize="14.5" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                  <Grid>
+                    <TextBlock Text="CPU" FontSize="11.5" Foreground="{StaticResource MutedBrush}"/>
+                    <TextBlock x:Name="SnapshotCpuText" Text="--%" FontSize="11.5" FontWeight="Bold" Foreground="{StaticResource SkyBrush}" HorizontalAlignment="Right"/>
+                  </Grid>
+                  <ProgressBar x:Name="SnapshotCpuBar" Minimum="0" Maximum="100" Value="0" Height="6" Margin="0,5,0,12" Background="#252A40" BorderThickness="0">
+                    <ProgressBar.Foreground>
+                      <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#38BDF8" Offset="0"/>
+                        <GradientStop Color="#3B82F6" Offset="1"/>
+                      </LinearGradientBrush>
+                    </ProgressBar.Foreground>
+                  </ProgressBar>
+                  <Grid>
+                    <TextBlock Text="Memory" FontSize="11.5" Foreground="{StaticResource MutedBrush}"/>
+                    <TextBlock x:Name="SnapshotRamText" Text="--%" FontSize="11.5" FontWeight="Bold" Foreground="{StaticResource VioletBrush}" HorizontalAlignment="Right"/>
+                  </Grid>
+                  <ProgressBar x:Name="SnapshotRamBar" Minimum="0" Maximum="100" Value="0" Height="6" Margin="0,5,0,12" Background="#252A40" BorderThickness="0">
+                    <ProgressBar.Foreground>
+                      <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#8B5CF6" Offset="0"/>
+                        <GradientStop Color="#EC4899" Offset="1"/>
+                      </LinearGradientBrush>
+                    </ProgressBar.Foreground>
+                  </ProgressBar>
+                  <Border Height="1" Background="{StaticResource BorderBrushSubtle}" Margin="0,0,0,10"/>
+                  <TextBlock x:Name="SnapshotNetText" Text="Network: ↓ 0 KB/s • ↑ 0 KB/s" FontSize="11.5" Foreground="{StaticResource MutedBrush}"/>
+                  <TextBlock x:Name="SnapshotUptimeText" Text="Uptime: --" FontSize="11.5" Foreground="{StaticResource SubtleTextBrush}" Margin="0,3,0,0"/>
+                </StackPanel>
+              </Border>
+
+              <Border Grid.Row="2" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrushSubtle}" BorderThickness="1" CornerRadius="12" Padding="16">
+                <Grid>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                  </Grid.RowDefinitions>
+                  <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,10">
+                    <TextBlock x:Name="DevicesHeaderText" Text="Devices" FontSize="14.5" FontWeight="SemiBold"/>
+                    <Border Style="{StaticResource HelpDot}" ToolTip="Live connected phones and remembered devices. Click the bin icon to sign out a device immediately.">
+                      <TextBlock Style="{StaticResource HelpDotText}"/>
+                    </Border>
+                  </StackPanel>
+                  <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl x:Name="DevicesList">
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <Border Background="{StaticResource Surface2Brush}" BorderBrush="{StaticResource BorderBrushSubtle}" BorderThickness="1" CornerRadius="8" Padding="10,7" Margin="0,0,0,6">
+                            <Grid>
+                              <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                              </Grid.ColumnDefinitions>
+                              <Ellipse Grid.Column="0" Width="8" Height="8" Fill="{Binding StatusBrush}" VerticalAlignment="Center" Margin="0,0,9,0"/>
+                              <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Title}" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Text="{Binding Subtitle}" FontSize="10.5" Foreground="{StaticResource MutedBrush}" TextTrimming="CharacterEllipsis"/>
+                              </StackPanel>
+                              <Button Grid.Column="2" Tag="{Binding DeviceId}" Visibility="{Binding RevokeVisibility}"
+                                      Click="OnRevokeDevice" Style="{StaticResource RowIconDangerBtn}" VerticalAlignment="Center" ToolTip="Remove / sign out this device">
+                                <Viewbox Width="14" Height="14" SnapsToDevicePixels="True">
+                                  <Canvas Width="24" Height="24">
+                                    <Path Data="M4,6.5 L20,6.5 M9,6.5 L9,4.5 A1.5,1.5 0 0 1 10.5,3 L13.5,3 A1.5,1.5 0 0 1 15,4.5 L15,6.5 M6.5,6.5 L7.4,19.2 A2,2 0 0 0 9.4,21 L14.6,21 A2,2 0 0 0 16.6,19.2 L17.5,6.5 M10.2,10.5 L10.2,16.5 M13.8,10.5 L13.8,16.5"
+                                          Stroke="#FDA4AF" StrokeThickness="1.9" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                  </Canvas>
+                                </Viewbox>
+                              </Button>
+                            </Grid>
+                          </Border>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </ScrollViewer>
+                </Grid>
+              </Border>
+            </Grid>
+          </Grid>
+        </ScrollViewer>
+
+        <!-- TAB 2: REMOTES (Uniform full-width grid matching bottom Custom JSON panel!) -->
+        <ScrollViewer Grid.Row="1" x:Name="TabRemotes" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" Padding="22,18,22,18">
+          <StackPanel>
+            <Grid Margin="0,0,0,12">
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="Remote Packs" FontSize="15" FontWeight="SemiBold"/>
+                <Border Style="{StaticResource HelpDot}" ToolTip="Enable or disable remotes for connected phones, or build custom JSON shortcut packs.">
+                  <TextBlock Style="{StaticResource HelpDotText}"/>
+                </Border>
+              </StackPanel>
+              <Button Click="OnReloadRemotes" Style="{StaticResource IconBtn}" HorizontalAlignment="Right" ToolTip="Reload custom remote packs">
+                <Path Data="M21,12 A9,9 0 1 1 18.3,5.6 M21,3 L21,8 L16,8" Stroke="{StaticResource SkyBrush}" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeLineJoin="Round" Width="14" Height="14" Stretch="Uniform"/>
+              </Button>
+            </Grid>
+
+            <ItemsControl x:Name="RemotesList" Margin="-5,0,-5,4">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <UniformGrid Columns="3"/>
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrushSubtle}" BorderThickness="1" CornerRadius="10" Padding="13" Margin="5">
+                    <Grid>
+                      <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                      </Grid.RowDefinitions>
+                      <Grid Grid.Row="0">
+                        <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" TextTrimming="CharacterEllipsis" Margin="0,0,58,0"/>
+                        <Border Height="19" CornerRadius="9.5" Padding="7,0" Background="{Binding BadgeBg}" HorizontalAlignment="Right">
+                          <TextBlock Text="{Binding BadgeText}" FontSize="9.5" FontWeight="Bold" Foreground="{Binding BadgeFg}" VerticalAlignment="Center"/>
+                        </Border>
+                      </Grid>
+                      <TextBlock Grid.Row="1" Text="{Binding Description}" FontSize="11" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,6,0,10" MinHeight="30"/>
+                      <StackPanel Grid.Row="2" Orientation="Horizontal">
+                        <Button Content="{Binding ToggleText}" Tag="{Binding Id}" Click="OnToggleRemote" Style="{StaticResource DarkBtn}" Height="28" Padding="10,0" FontSize="11" Margin="0,0,6,0"/>
+                        <Button Tag="{Binding Id}" Visibility="{Binding DeleteVisibility}" Click="OnDeleteCustomRemote" Style="{StaticResource RowIconDangerBtn}" ToolTip="Delete custom remote pack">
+                          <Viewbox Width="14" Height="14" SnapsToDevicePixels="True">
+                            <Canvas Width="24" Height="24">
+                              <Path Data="M4,6.5 L20,6.5 M9,6.5 L9,4.5 A1.5,1.5 0 0 1 10.5,3 L13.5,3 A1.5,1.5 0 0 1 15,4.5 L15,6.5 M6.5,6.5 L7.4,19.2 A2,2 0 0 0 9.4,21 L14.6,21 A2,2 0 0 0 16.6,19.2 L17.5,6.5 M10.2,10.5 L10.2,16.5 M13.8,10.5 L13.8,16.5"
+                                    Stroke="#FDA4AF" StrokeThickness="1.9" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                            </Canvas>
+                          </Viewbox>
+                        </Button>
+                      </StackPanel>
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- Exact full-width aligned bottom panel -->
+            <Border Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrushSubtle}" BorderThickness="1" CornerRadius="12" Padding="16" Margin="0,8,0,0">
+              <StackPanel>
+                <TextBlock Text="Custom Button Pack (.json)" FontSize="14.5" FontWeight="SemiBold"/>
+                <TextBlock Text="Define custom shortcuts for any app. Note: cmd and powershell kinds run commands on this PC." FontSize="11.5" Foreground="{StaticResource MutedBrush}" Margin="0,3,0,10"/>
+                <Grid Margin="0,0,0,8">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="220"/>
+                    <ColumnDefinition Width="8"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="6"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                  </Grid.ColumnDefinitions>
+                  <TextBox Grid.Column="0" x:Name="CustomFileNameBox" Text="vlc-quick.json" Tag="e.g. vlc-quick.json" Style="{StaticResource DarkBox}"/>
+                  <Button Grid.Column="2" Content="Save &amp; Reload" Click="OnSaveCustomRemote" Style="{StaticResource PrimaryBtn}" Padding="13,0"/>
+                  <Button Grid.Column="4" Click="OnFormatCustomJson" Style="{StaticResource IconBtn}" ToolTip="Format JSON">
+                    <Path Data="M4,7 L20,7 M4,12 L14,12 M4,17 L18,17" Stroke="{StaticResource VioletBrush}" StrokeThickness="1.8" StrokeStartLineCap="Round" Width="14" Height="14" Stretch="Uniform"/>
+                  </Button>
+                  <TextBlock Grid.Column="5" x:Name="CustomRemoteFeedbackText" FontSize="11.5" Margin="10,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Visibility="Collapsed"/>
+                </Grid>
+                <TextBox x:Name="CustomJsonBox" Style="{StaticResource DarkBox}" Height="156" VerticalContentAlignment="Top" Padding="10,8" FontFamily="Consolas" FontSize="11.5" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+
+        <!-- TAB 3: SETTINGS (Compact 2-column layout!) -->
+        <ScrollViewer Grid.Row="1" x:Name="TabSettings" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" Padding="22,18,22,18">
+          <StackPanel>
+            <Grid Margin="0,0,0,12">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="*"/>
+              </Grid.ColumnDefinitions>
+
+              <!-- Top Left: Connection & Startup -->
+              <Border Grid.Column="0" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrushSubtle}" BorderThickness="1" CornerRadius="12" Padding="16">
+                <StackPanel>
+                  <TextBlock Text="CONNECTION &amp; STARTUP" Style="{StaticResource SectionLabel}"/>
+                  <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*"/>
+                      <ColumnDefinition Width="8"/>
+                      <ColumnDefinition Width="86"/>
+                      <ColumnDefinition Width="8"/>
+                      <ColumnDefinition Width="86"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                      <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="PC Name" FontSize="11" Foreground="{StaticResource MutedBrush}"/>
+                        <Border Style="{StaticResource HelpDot}" ToolTip="Friendly name shown on phones when connecting."><TextBlock Style="{StaticResource HelpDotText}"/></Border>
+                      </StackPanel>
+                      <TextBox x:Name="ServerNameBox" Tag="e.g. Office-PC" Style="{StaticResource DarkBox}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                      <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="HTTP" FontSize="11" Foreground="{StaticResource MutedBrush}"/>
+                        <Border Style="{StaticResource HelpDot}" ToolTip="TCP port (1024–65535). Default: 9710."><TextBlock Style="{StaticResource HelpDotText}"/></Border>
+                      </StackPanel>
+                      <TextBox x:Name="PortBox" Tag="9710" Style="{StaticResource DarkBox}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="4">
+                      <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="UDP" FontSize="11" Foreground="{StaticResource MutedBrush}"/>
+                        <Border Style="{StaticResource HelpDot}" ToolTip="Discovery UDP port. Default: 9711."><TextBlock Style="{StaticResource HelpDotText}"/></Border>
+                      </StackPanel>
+                      <TextBox x:Name="DiscPortBox" Tag="9711" Style="{StaticResource DarkBox}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                  </Grid>
+                  <Border Height="1" Background="{StaticResource BorderBrushSubtle}" Margin="0,0,0,10"/>
+                  <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                    <CheckBox x:Name="AutoStartCheck" Content="Start with Windows (minimized)"/>
+                    <Border Style="{StaticResource HelpDot}" ToolTip="Uses Task Scheduler (Admin) at logon so Task Manager input works."><TextBlock Style="{StaticResource HelpDotText}"/></Border>
+                  </StackPanel>
+                  <StackPanel Orientation="Horizontal">
+                    <CheckBox x:Name="EnableDiscCheck" Content="Wi-Fi auto-discovery"/>
+                    <Border Style="{StaticResource HelpDot}" ToolTip="Lets companion apps discover this PC on local Wi-Fi."><TextBlock Style="{StaticResource HelpDotText}"/></Border>
+                  </StackPanel>
+                </StackPanel>
+              </Border>
+
+              <!-- Top Right: Security & Access -->
+              <Border Grid.Column="2" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrushSubtle}" BorderThickness="1" CornerRadius="12" Padding="16">
+                <StackPanel>
+                  <TextBlock Text="SECURITY &amp; ACCESS" Style="{StaticResource SectionLabel}"/>
+                  <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <CheckBox x:Name="EnableHttpsCheck" Content="Enable HTTPS (self-signed TLS)"/>
+                    <Border Style="{StaticResource HelpDot}" ToolTip="Encrypts Wi-Fi traffic using a local self-signed certificate."><TextBlock Style="{StaticResource HelpDotText}"/></Border>
+                  </StackPanel>
+                  <Grid Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="150"/>
+                      <ColumnDefinition Width="10"/>
+                      <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                      <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Lock Mode" FontSize="11" Foreground="{StaticResource MutedBrush}"/>
+                        <Border Style="{StaticResource HelpDot}" ToolTip="No PIN: open on Wi-Fi. Shared PIN: one PIN. Accounts: username &amp; password."><TextBlock Style="{StaticResource HelpDotText}"/></Border>
+                      </StackPanel>
+                      <ComboBox x:Name="SecurityBox" Style="{StaticResource DarkCombo}" Margin="0,4,0,0" SelectionChanged="OnSecurityModeChanged">
+                        <ComboBoxItem Content="No PIN" Tag="none"/>
+                        <ComboBoxItem Content="Shared PIN" Tag="pin"/>
+                        <ComboBoxItem Content="Accounts" Tag="users"/>
+                      </ComboBox>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" x:Name="PinPanel">
+                      <TextBlock Text="New Shared PIN (blank = keep)" FontSize="11" Foreground="{StaticResource MutedBrush}"/>
+                      <PasswordBox x:Name="PinBox" Style="{StaticResource DarkPass}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                  </Grid>
+                  <StackPanel x:Name="UsersPanel" Visibility="Collapsed" Margin="0,6,0,0">
+                    <ItemsControl x:Name="UsersList" MaxHeight="100">
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <Border Background="{StaticResource Surface2Brush}" BorderBrush="{StaticResource BorderBrushSubtle}" BorderThickness="1" CornerRadius="6" Padding="8,4" Margin="0,0,0,4">
+                            <Grid>
+                              <TextBlock Text="{Binding Display}" FontSize="12" Foreground="{StaticResource TextBrush}" VerticalAlignment="Center"/>
+                              <Button Tag="{Binding Username}" Click="OnRemoveUser" Style="{StaticResource RowIconDangerBtn}" HorizontalAlignment="Right" ToolTip="Remove user">
+                                <Viewbox Width="14" Height="14" SnapsToDevicePixels="True">
+                                  <Canvas Width="24" Height="24">
+                                    <Path Data="M4,6.5 L20,6.5 M9,6.5 L9,4.5 A1.5,1.5 0 0 1 10.5,3 L13.5,3 A1.5,1.5 0 0 1 15,4.5 L15,6.5 M6.5,6.5 L7.4,19.2 A2,2 0 0 0 9.4,21 L14.6,21 A2,2 0 0 0 16.6,19.2 L17.5,6.5 M10.2,10.5 L10.2,16.5 M13.8,10.5 L13.8,16.5"
+                                          Stroke="#FDA4AF" StrokeThickness="1.9" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                  </Canvas>
+                                </Viewbox>
+                              </Button>
+                            </Grid>
+                          </Border>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Grid Margin="0,6,0,0">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="6"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="6"/>
+                        <ColumnDefinition Width="Auto"/>
+                      </Grid.ColumnDefinitions>
+                      <StackPanel Grid.Column="0">
+                        <TextBlock Text="Username" FontSize="10" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,2"/>
+                        <TextBox x:Name="NewUserNameBox" Tag="e.g. phone1" Style="{StaticResource DarkBox}"/>
+                      </StackPanel>
+                      <StackPanel Grid.Column="2">
+                        <TextBlock Text="Password (min 4)" FontSize="10" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,2"/>
+                        <PasswordBox x:Name="NewUserPassBox" Style="{StaticResource DarkPass}"/>
+                      </StackPanel>
+                      <Button Grid.Column="4" Click="OnAddUser" Style="{StaticResource IconPrimaryBtn}" VerticalAlignment="Bottom" ToolTip="Add user account">
+                        <Path Data="M12,5 L12,19 M5,12 L19,12" Stroke="White" StrokeThickness="2" StrokeStartLineCap="Round" Width="14" Height="14" Stretch="Uniform"/>
+                      </Button>
+                    </Grid>
+                  </StackPanel>
+                </StackPanel>
+              </Border>
+            </Grid>
+
+            <Grid Margin="0,0,0,14">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="0.85*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="1.15*"/>
+              </Grid.ColumnDefinitions>
+
+              <!-- Bottom Left: TrackPad & Input -->
+              <Border Grid.Column="0" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrushSubtle}" BorderThickness="1" CornerRadius="12" Padding="16">
+                <StackPanel>
+                  <TextBlock Text="TRACKPAD &amp; INPUT" Style="{StaticResource SectionLabel}"/>
+                  <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*"/>
+                      <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Pointer Sensitivity" FontSize="12" Foreground="{StaticResource MutedBrush}"/>
+                    <TextBlock Grid.Column="1" x:Name="TouchSensLabel" Text="1.35×" FontSize="12" Foreground="{StaticResource SkyBrush}" FontWeight="Bold"/>
+                  </Grid>
+                  <Slider x:Name="TouchSensSlider" Minimum="0.4" Maximum="3.5" Value="1.35" Margin="0,0,0,14"/>
+                  <StackPanel Orientation="Horizontal">
+                    <CheckBox x:Name="InvertScrollCheck" Content="Reverse 2-finger scroll direction"/>
+                    <Border Style="{StaticResource HelpDot}" ToolTip="Flips 2-finger TrackPad scrolling between natural and classic directions."><TextBlock Style="{StaticResource HelpDotText}"/></Border>
+                  </StackPanel>
+                </StackPanel>
+              </Border>
+
+              <!-- Bottom Right: Quick Apps Launcher -->
+              <Border Grid.Column="2" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrushSubtle}" BorderThickness="1" CornerRadius="12" Padding="16">
+                <StackPanel>
+                  <TextBlock Text="QUICK APPS LAUNCHER" Style="{StaticResource SectionLabel}"/>
+                  <ScrollViewer MaxHeight="168" VerticalScrollBarVisibility="Auto" Margin="0,0,0,8">
+                    <ItemsControl x:Name="PinnedAppsList">
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <Border Background="{StaticResource Surface2Brush}" BorderBrush="{StaticResource BorderBrushSubtle}" BorderThickness="1" CornerRadius="7" Padding="10,5" Margin="0,0,0,5">
+                            <Grid>
+                              <StackPanel VerticalAlignment="Center" Margin="0,0,34,0">
+                                <TextBlock Text="{Binding Name}" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Text="{Binding CommandDisplay}" FontSize="10" Foreground="{StaticResource SubtleTextBrush}" TextTrimming="CharacterEllipsis"/>
+                              </StackPanel>
+                              <Button Tag="{Binding Id}" Click="OnRemovePinnedApp" Style="{StaticResource RowIconDangerBtn}" HorizontalAlignment="Right" ToolTip="Remove quick app">
+                                <Viewbox Width="14" Height="14" SnapsToDevicePixels="True">
+                                  <Canvas Width="24" Height="24">
+                                    <Path Data="M4,6.5 L20,6.5 M9,6.5 L9,4.5 A1.5,1.5 0 0 1 10.5,3 L13.5,3 A1.5,1.5 0 0 1 15,4.5 L15,6.5 M6.5,6.5 L7.4,19.2 A2,2 0 0 0 9.4,21 L14.6,21 A2,2 0 0 0 16.6,19.2 L17.5,6.5 M10.2,10.5 L10.2,16.5 M13.8,10.5 L13.8,16.5"
+                                          Stroke="#FDA4AF" StrokeThickness="1.9" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                  </Canvas>
+                                </Viewbox>
+                              </Button>
+                            </Grid>
+                          </Border>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </ScrollViewer>
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="120"/>
+                      <ColumnDefinition Width="6"/>
+                      <ColumnDefinition Width="*"/>
+                      <ColumnDefinition Width="6"/>
+                      <ColumnDefinition Width="95"/>
+                      <ColumnDefinition Width="6"/>
+                      <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                      <TextBlock Text="Name" FontSize="10" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,2"/>
+                      <TextBox x:Name="NewAppNameBox" Tag="e.g. VLC" Style="{StaticResource DarkBox}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                      <TextBlock Text="Command / Path" FontSize="10" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,2"/>
+                      <TextBox x:Name="NewAppCmdBox" Tag="e.g. vlc.exe" Style="{StaticResource DarkBox}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="4">
+                      <TextBlock Text="Args" FontSize="10" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,2"/>
+                      <TextBox x:Name="NewAppArgsBox" Tag="optional" Style="{StaticResource DarkBox}"/>
+                    </StackPanel>
+                    <Button Grid.Column="6" Click="OnAddPinnedApp" Style="{StaticResource IconPrimaryBtn}" VerticalAlignment="Bottom" ToolTip="Add quick app">
+                      <Path Data="M12,5 L12,19 M5,12 L19,12" Stroke="White" StrokeThickness="2" StrokeStartLineCap="Round" Width="14" Height="14" Stretch="Uniform"/>
+                    </Button>
+                  </Grid>
+                </StackPanel>
+              </Border>
+            </Grid>
+
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <Button Content="Save Changes" Click="OnSaveSettings" Style="{StaticResource PrimaryBtn}" Padding="16,0" Margin="0,0,12,0"/>
+              <TextBlock x:Name="SettingsFeedbackText" FontSize="12" VerticalAlignment="Center" Visibility="Collapsed" TextWrapping="Wrap"/>
+            </StackPanel>
+          </StackPanel>
+        </ScrollViewer>
+
+        <!-- TAB 4: LOGS (Left: Level > Time (Default All) > Copy > Download | Right: Animated Search) -->
+        <Grid Grid.Row="1" x:Name="TabLogs" Visibility="Collapsed" Margin="22,18,22,18">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+          </Grid.RowDefinitions>
+          <Grid Grid.Row="0" Margin="0,0,0,10">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <ComboBox x:Name="LogLevelBox" Style="{StaticResource DarkCombo}" Width="106" Margin="0,0,8,0" SelectionChanged="OnLogFilterChanged" ToolTip="Minimum log level (saved automatically)">
+                <ComboBoxItem Content="All" Tag="Trace"/>
+                <ComboBoxItem Content="Debug" Tag="Debug"/>
+                <ComboBoxItem Content="Info" Tag="Info" IsSelected="True"/>
+                <ComboBoxItem Content="Warnings" Tag="Warn"/>
+                <ComboBoxItem Content="Errors" Tag="Error"/>
+              </ComboBox>
+              <ComboBox x:Name="LogRangeBox" Style="{StaticResource DarkCombo}" Width="86" Margin="0,0,8,0" SelectionChanged="OnLogFilterChanged" ToolTip="Time range for displayed &amp; downloaded logs (saved automatically)">
+                <ComboBoxItem Content="12h" Tag="12h"/>
+                <ComboBoxItem Content="1d" Tag="1d"/>
+                <ComboBoxItem Content="15d" Tag="15d"/>
+                <ComboBoxItem Content="30d" Tag="30d"/>
+                <ComboBoxItem Content="All" Tag="all" IsSelected="True"/>
+              </ComboBox>
+              <Button x:Name="CopyLogsBtn" Click="OnCopyLogs" Style="{StaticResource IconBtn}" Margin="0,0,8,0" ToolTip="Copy displayed logs">
+                <Path Data="M9,9 L19,9 L19,21 L9,21 Z M5,15 L5,3 L15,3" Stroke="{StaticResource TextBrush}" StrokeThickness="1.7" StrokeLineJoin="Round" Width="14" Height="14" Stretch="Uniform"/>
+              </Button>
+              <Button x:Name="DownloadLogsBtn" Click="OnDownloadLogs" Style="{StaticResource PrimaryBtn}" Padding="12,0" ToolTip="Download logs for the selected time range (12h / 1d / 15d / 30d / All)">
+                <StackPanel Orientation="Horizontal">
+                  <Path Data="M12,3 L12,15 M7,10 L12,15 L17,10 M4,19 L20,19" Stroke="White" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeLineJoin="Round" Width="14" Height="14" Stretch="Uniform" Margin="0,0,7,0" VerticalAlignment="Center"/>
+                  <TextBlock Text="Download" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+            </StackPanel>
+            <TextBox x:Name="LogFilterBox" Style="{StaticResource DarkBox}" Width="240" HorizontalAlignment="Right" VerticalAlignment="Center"
+                     Tag="Search logs..." ToolTip="Search log messages" TextChanged="OnLogFilterChanged"/>
+          </Grid>
+          <Border Grid.Row="1" Background="#0D0F18" BorderBrush="{StaticResource BorderBrushSubtle}" BorderThickness="1" CornerRadius="10" Padding="12">
+            <TextBox x:Name="LogBox" IsReadOnly="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                     Background="Transparent" Foreground="#D4DBF5" BorderThickness="0" FontFamily="Consolas" FontSize="11.5" TextWrapping="NoWrap"/>
+          </Border>
+        </Grid>
+
+        <!-- TAB 5: ABOUT (regular full tab, no popup overlay!) -->
+        <ScrollViewer Grid.Row="1" x:Name="TabAbout" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" Padding="22,18,22,18">
+          <StackPanel>
+            <Border Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrushSubtle}" BorderThickness="1" CornerRadius="12" Padding="18" Margin="0,0,0,12">
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Image Source="/Assets/logo.png" Width="58" Height="58" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
+                <StackPanel Margin="16,0,0,0" VerticalAlignment="Center">
+                  <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="OpenRemote" FontSize="20" FontWeight="Bold" Foreground="{StaticResource TextBrush}" VerticalAlignment="Center"/>
+                    <Border Background="#4F46E5" Height="22" CornerRadius="6" Padding="8,0" Margin="10,0,0,0" VerticalAlignment="Center">
+                      <TextBlock x:Name="AboutVersionBadge" Text="v0.0.1" FontSize="11" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
+                    </Border>
+                  </StackPanel>
+                  <TextBlock Text="Turn any Windows PC into a fast local Wi-Fi TrackPad, full keyboard, media remote, and screen viewer"
+                             FontSize="12" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,7,0,10"/>
+                  <WrapPanel>
+                    <Border Style="{StaticResource PillBadge}" Background="#1E2E4A" BorderBrush="#3B82F6" Margin="0,0,6,4">
+                      <TextBlock x:Name="AboutPlatformTag" Text="Windows 10 &amp; 11 (x64)" FontSize="10.5" FontWeight="SemiBold" Foreground="#93C5FD" VerticalAlignment="Center"/>
+                    </Border>
+                    <Border Style="{StaticResource PillBadge}" Background="#2B214A" BorderBrush="#8B5CF6" Margin="0,0,6,4">
+                      <TextBlock Text="Multi-Device Pairing" FontSize="10.5" FontWeight="SemiBold" Foreground="#C4B5FD" VerticalAlignment="Center"/>
+                    </Border>
+                    <Border Style="{StaticResource PillBadge}" Background="#15352C" BorderBrush="#10B981" Margin="0,0,6,4">
+                      <TextBlock Text="HTTP / HTTPS / WS" FontSize="10.5" FontWeight="SemiBold" Foreground="#6EE7B7" VerticalAlignment="Center"/>
+                    </Border>
+                    <Border Style="{StaticResource PillBadge}" Background="#3A2D15" BorderBrush="#F59E0B" Margin="0,0,0,4">
+                      <TextBlock Text="MIT License" FontSize="10.5" FontWeight="SemiBold" Foreground="#FCD34D" VerticalAlignment="Center"/>
+                    </Border>
+                  </WrapPanel>
+                </StackPanel>
+              </StackPanel>
+            </Border>
+
+            <Grid Margin="0,0,0,12">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="*"/>
+              </Grid.ColumnDefinitions>
+              <Border Grid.Column="0" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrushSubtle}" BorderThickness="1" CornerRadius="12" Padding="16">
+                <StackPanel>
+                  <Grid Margin="0,0,0,6">
+                    <TextBlock Text="Updates" FontSize="14.5" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" VerticalAlignment="Center"/>
+                    <Border Style="{StaticResource PillBadge}" Height="20" CornerRadius="10" Background="#1E2E4A" BorderBrush="#38BDF8" HorizontalAlignment="Right">
+                      <TextBlock x:Name="UpdateModeBadgeText" Text="GitHub Releases" FontSize="10" FontWeight="SemiBold" Foreground="#7DD3FC" VerticalAlignment="Center"/>
+                    </Border>
+                  </Grid>
+                  <TextBlock x:Name="AboutUpdateText" Text="Check GitHub for a newer version of OpenRemote." FontSize="12" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,2,0,10"/>
+                  <ProgressBar x:Name="UpdateProgressBar" Height="6" Minimum="0" Maximum="100" Value="0" Visibility="Collapsed"
+                               Foreground="#38BDF8" Background="#252A40" BorderThickness="0" Margin="0,0,0,10"/>
+                  <WrapPanel>
+                    <Button x:Name="CheckUpdateBtn" Content="Check for Updates" Click="OnAboutCheckUpdates" Style="{StaticResource PrimaryBtn}" Margin="0,0,8,4"/>
+                    <Button x:Name="InstallUpdateBtn" Content="Download &amp; Install" Click="OnInstallUpdate" Style="{StaticResource SuccessBtn}" Visibility="Collapsed" Margin="0,0,8,4"/>
+                    <Button Content="Release History" Click="OnAboutReleaseHistory" Style="{StaticResource DarkBtn}" Margin="0,0,0,4"/>
+                  </WrapPanel>
+                </StackPanel>
+              </Border>
+              <Border Grid.Column="2" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrushSubtle}" BorderThickness="1" CornerRadius="12" Padding="16">
+                <StackPanel>
+                  <TextBlock Text="System Overview" FontSize="14.5" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" Margin="0,0,0,8"/>
+                  <TextBlock x:Name="AboutSysComputer" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,1"/>
+                  <TextBlock x:Name="AboutSysServer" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,1"/>
+                  <TextBlock x:Name="AboutSysRemotes" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,1"/>
+                  <TextBlock x:Name="AboutSysUsers" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,1"/>
+                  <TextBlock x:Name="AboutSysDevices" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,1"/>
+                  <TextBlock x:Name="AboutSysRuntime" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,1"/>
+                </StackPanel>
+              </Border>
+            </Grid>
+
+            <Border Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrushSubtle}" BorderThickness="1" CornerRadius="12" Padding="16" Margin="0,0,0,12">
+              <StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                  <TextBlock Text="What's New" FontSize="14.5" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" VerticalAlignment="Center"/>
+                  <Border Background="#15352C" Height="20" CornerRadius="5" Padding="8,0" Margin="8,0,0,0" VerticalAlignment="Center">
+                    <TextBlock x:Name="AboutWhatsNewBadge" Text="v0.0.1" FontSize="10.5" FontWeight="Bold" Foreground="#6EE7B7" VerticalAlignment="Center"/>
+                  </Border>
+                </StackPanel>
+                <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource MutedBrush}" LineHeight="18" Margin="0,1">
+                  <Run Text="• First Release (v0.0.1):" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                  <Run Text=" Unified Windows desktop app (Overview, Remotes, Settings, Logs, About) with dark Indigo-Slate theme, minimalist logo, QR pairing, and persistent time-filtered Logs."/>
+                </TextBlock>
+                <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource MutedBrush}" LineHeight="18" Margin="0,3,0,1">
+                  <Run Text="• Precision TrackPad, Keyboard &amp; Live Screen:" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                  <Run Text=" 1/2-finger gestures, tap-to-select/long-press modifiers, PC Caps Lock indicator, MJPEG live screen with zoom/pan/Tap Click, and Save/Fullscreen support."/>
+                </TextBlock>
+                <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource MutedBrush}" LineHeight="18" Margin="0,3,0,0">
+                  <Run Text="• Everyday Utilities:" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                  <Run Text=" Media Now-Playing, Wake-on-LAN guide, two-way clipboard sync, installed app launcher, fixed-height File Browser, and customizable bottom navigation bar."/>
+                </TextBlock>
+              </StackPanel>
+            </Border>
+
+            <!-- Community & Support (matching OpenSMB) -->
+            <Border Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrushSubtle}" BorderThickness="1" CornerRadius="12" Padding="16" Margin="0,0,0,12">
+              <StackPanel>
+                <TextBlock Text="Community &amp; Support" FontSize="14.5" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                <TextBlock Text="Free and open-source local Wi-Fi PC remote control built for home desks, creators, offices, and teams."
+                           FontSize="12" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,5,0,12"/>
+                <WrapPanel>
+                  <Button Content="GitHub Repository" Click="OnOpenGitHubRepo" Style="{StaticResource PrimaryBtn}" Margin="0,0,8,4"/>
+                  <Button Content="Report Bug / Request Feature" Click="OnOpenGitHubIssues" Style="{StaticResource DarkBtn}" Margin="0,0,8,4"/>
+                  <Button Content="Donate / Support" Click="OnOpenSponsor" Style="{StaticResource DarkBtn}" Foreground="#FDE68A" Margin="0,0,0,4"
+                          ToolTip="Support OpenRemote development via Polar.sh"/>
+                </WrapPanel>
+              </StackPanel>
+            </Border>
+
+            <Border Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrushSubtle}" BorderThickness="1" CornerRadius="12" Padding="16">
+              <StackPanel>
+                <TextBlock Text="Credits &amp; Licenses" FontSize="14.5" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" Margin="0,0,0,8"/>
+                <TextBlock FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,1.5">
+                  <Run Text="• OpenRemote:"/><Run Text=" MIT License" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                </TextBlock>
+                <TextBlock FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,1.5">
+                  <Run Text="• Core Stack:"/><Run Text=" .NET 10, ASP.NET Core Kestrel, WPF, WebSockets, MJPEG" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                </TextBlock>
+                <TextBlock FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,1.5">
+                  <Run Text="• Security Stack:"/><Run Text=" PBKDF2-SHA256, SHA-256 session tokens, optional self-signed TLS (HTTPS)" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                </TextBlock>
+                <TextBlock FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,1.5">
+                  <Run Text="• QR &amp; Interop:"/><Run Text=" Pure C# ISO/IEC 18004 Level-H QR encoder, Win32 SendInput &amp; Core Audio COM" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                </TextBlock>
+                <TextBlock FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,1.5">
+                  <Run Text="• Installer Packaging:"/><Run Text=" Inno Setup 6" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                </TextBlock>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+      </Grid>
+    </Grid>
+
+    <!-- Auto-Update Notification Overlay (matching OpenSMB) -->
+    <Grid x:Name="UpdateOverlay" Visibility="Collapsed" Background="#A80B0D16" MouseLeftButtonDown="OnUpdateLater">
+      <Border Width="440" Background="#1B1F30" BorderBrush="#4B52A3" BorderThickness="1" CornerRadius="14" Padding="22"
+              HorizontalAlignment="Center" VerticalAlignment="Center" MouseLeftButtonDown="OnOverlayCardMouseDown">
+        <Border.Effect>
+          <DropShadowEffect Color="Black" BlurRadius="28" ShadowDepth="8" Opacity="0.6"/>
+        </Border.Effect>
+        <StackPanel>
+          <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <Image Source="/Assets/logo.png" Width="38" Height="38" Margin="0,0,12,0" RenderOptions.BitmapScalingMode="HighQuality"/>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock x:Name="UpdatePopupTitle" Text="Update Available" FontSize="16" FontWeight="Bold" Foreground="{StaticResource TextBrush}"/>
+              <TextBlock x:Name="UpdatePopupSub" Text="A newer version of OpenRemote is ready." FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,2,0,0"/>
+            </StackPanel>
+          </StackPanel>
+          <TextBlock x:Name="UpdatePopupStatus" Text="" FontSize="12" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,4,0,10"/>
+          <ProgressBar x:Name="UpdatePopupProgress" Height="6" Minimum="0" Maximum="100" Value="0" Visibility="Collapsed"
+                       Foreground="#38BDF8" Background="#252A40" BorderThickness="0" Margin="0,0,0,12"/>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="UpdateSkipBtn" Content="Skip Version" Click="OnUpdateSkip" Style="{StaticResource GhostBtn}" Margin="0,0,6,0"/>
+            <Button x:Name="UpdateLaterBtn" Content="Later" Click="OnUpdateLater" Style="{StaticResource DarkBtn}" Margin="0,0,6,0"/>
+            <Button x:Name="UpdateNowBtn" Content="Install Now" Click="OnUpdateNow" Style="{StaticResource PrimaryBtn}"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <!-- In-App Exit Confirmation Overlay -->
+    <Grid x:Name="ExitOverlay" Visibility="Collapsed" Background="#A80B0D16" MouseLeftButtonDown="OnCancelExit">
+      <Border Width="400" Background="#1B1F30" BorderBrush="#4C2234" BorderThickness="1" CornerRadius="14" Padding="22"
+              HorizontalAlignment="Center" VerticalAlignment="Center" MouseLeftButtonDown="OnOverlayCardMouseDown">
+        <Border.Effect>
+          <DropShadowEffect Color="Black" BlurRadius="28" ShadowDepth="8" Opacity="0.6"/>
+        </Border.Effect>
+        <StackPanel>
+          <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <Border Width="36" Height="36" CornerRadius="10" Background="#341925" BorderBrush="#BE123C" BorderThickness="1" Margin="0,0,12,0">
+              <Path Data="M12,3 L12,11 M18.36,6.64 A9,9 0 1 1 5.64,6.64" Stroke="#FDA4AF" StrokeThickness="2" StrokeStartLineCap="Round" Width="17" Height="17" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Text="Exit OpenRemote?" FontSize="16" FontWeight="Bold" Foreground="{StaticResource TextBrush}"/>
+              <TextBlock Text="Your phone remote connection will stop." FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,2,0,0"/>
+            </StackPanel>
+          </StackPanel>
+          <TextBlock Text="Tip: Click the window close (×) button instead to keep OpenRemote running in the System Tray." FontSize="11.5" Foreground="{StaticResource SubtleTextBrush}" TextWrapping="Wrap" Margin="0,2,0,18"/>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Cancel" Click="OnCancelExit" Style="{StaticResource DarkBtn}" MinWidth="84" Margin="0,0,8,0"/>
+            <Button Content="Exit" Click="OnConfirmExit" Style="{StaticResource DangerBtn}" MinWidth="84"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>

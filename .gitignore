@@ -1,0 +1,33 @@
+# Build & publish outputs
+[Bb]in/
+[Oo]bj/
+publish/
+dist/
+out/
+
+# Visual Studio / IDEs
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+
+# Local runtime state & secrets (never commit)
+config.json
+config.corrupt.*.json
+sessions.json
+tls-cert.pfx
+tls-cert.key
+
+# Temporary & archive files
+*.log
+*.tmp
+*.zip
+*.sha256
+
+# OS files
+Thumbs.db
+desktop.ini
