@@ -9,7 +9,7 @@ public static class AppInfo
     public const string GitHubRepoUrl = "https://github.com/yeasir19/OpenRemote";
     public const string GitHubReleasesUrl = "https://github.com/yeasir19/OpenRemote/releases";
     public const string GitHubIssuesUrl = "https://github.com/yeasir19/OpenRemote/issues";
-    public const string SponsorUrl = "https://buy.polar.sh/polar_cl_HoCEREdnHQFiqCIewhburL5ZCkMP22tll3BD21lIMN7";
+    public const string SponsorUrl = "https://buy.polar.sh/polar_cl_vkP6pbY4of6mlt0KkdBwbD54l95a2UcpZsmp921e52Q";
 }
 
 public sealed class AppConfig

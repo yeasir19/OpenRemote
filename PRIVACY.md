@@ -31,7 +31,7 @@ All configuration, paired device records, logs, and optional TLS certificates re
 - **LAN Auto-Discovery (UDP `9711`):** When enabled, responds to local broadcast discovery probes (`OPENREMOTE_DISCOVER`) with server name, version, HTTP port, local IPs, and whether authentication is required.
 - **Wake-on-LAN:** Sends a standard 102-byte UDP magic packet on your local network only when you trigger it.
 - **Optional GitHub Update Checks:** OpenRemote queries the public GitHub Releases API (`https://api.github.com/repos/yeasir19/OpenRemote/releases/latest`) on startup and periodically to check whether a newer release is available and verify SHA-256 installer checksums. No personally identifying data is sent in update requests.
-- **User-Initiated External Links:** Clicking links on the **About** page (GitHub repository, issue tracker, release notes, or optional Polar.sh sponsorship checkout) opens those third-party sites in your default web browser.
+- **User-Initiated External Links:** Clicking links on the **About** page (GitHub repository, issue tracker, release notes, or the optional Power-User Pack on Polar.sh) opens those third-party sites in your default web browser.
 - **Browser Local Storage (Mobile Client):** Your phone/browser stores UI preferences (such as favorite bottom navigation tabs) locally in `localStorage` and caches static client assets offline via a Service Worker.
 
 ---

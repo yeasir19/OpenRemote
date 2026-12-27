@@ -965,8 +965,8 @@
                 <WrapPanel>
                   <Button Content="GitHub Repository" Click="OnOpenGitHubRepo" Style="{StaticResource PrimaryBtn}" Margin="0,0,8,4"/>
                   <Button Content="Report Bug / Request Feature" Click="OnOpenGitHubIssues" Style="{StaticResource DarkBtn}" Margin="0,0,8,4"/>
-                  <Button Content="Donate / Support" Click="OnOpenSponsor" Style="{StaticResource DarkBtn}" Foreground="#FDE68A" Margin="0,0,0,4"
-                          ToolTip="Support OpenRemote development via Polar.sh"/>
+                  <Button Content="Power-User Pack" Click="OnOpenSponsor" Style="{StaticResource DarkBtn}" Foreground="#FDE68A" Margin="0,0,0,4"
+                          ToolTip="Optional downloadable preset remotes &amp; setup guides bundle on Polar.sh"/>
                 </WrapPanel>
               </StackPanel>
             </Border>
