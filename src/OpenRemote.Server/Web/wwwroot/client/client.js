@@ -608,17 +608,29 @@
   }
 
   function selectRemote(id) {
+    const prevId = activeRemoteId;
     activeRemoteId = id;
     localStorage.setItem("openremote_active_remote", id);
     const remote = remotes.find((r) => r.id === id);
 
-    document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+    const navOrder = Array.from(document.querySelectorAll(".nav-tab")).map((el) => el.dataset.rid);
+    const prevIdx = navOrder.indexOf(prevId);
+    const nextIdx = navOrder.indexOf(id);
+    const dirClass = prevId && prevId !== id && prevIdx !== -1 && nextIdx !== -1
+      ? (nextIdx > prevIdx ? "slide-from-right" : "slide-from-left")
+      : "";
+
+    document.querySelectorAll(".view").forEach((v) => {
+      v.classList.remove("active", "slide-from-right", "slide-from-left");
+    });
     const builtInView = document.querySelector(`.view[data-remote="${CSS.escape(id)}"]`);
-    if (builtInView) {
-      builtInView.classList.add("active");
-    } else if (remote) {
-      renderCustomRemote(remote);
-      $("customRemoteView").classList.add("active");
+    const targetView = builtInView || (remote ? $("customRemoteView") : null);
+    if (targetView) {
+      if (!builtInView && remote) renderCustomRemote(remote);
+      // Force reflow so re-selecting a view cleanly replays its entrance animation
+      void targetView.offsetWidth;
+      if (dirClass) targetView.classList.add(dirClass);
+      targetView.classList.add("active");
     }
 
     document.querySelectorAll(".nav-tab, .drawer-item").forEach((el) => {

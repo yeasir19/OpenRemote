@@ -215,6 +215,209 @@
       <Setter Property="VerticalAlignment" Value="Center"/>
     </Style>
 
+    <!-- Animated Header Power Toggle Switch (Height=32 matching toolbar buttons) -->
+    <Style TargetType="ToggleButton" x:Key="AnimatedPowerSwitch">
+      <Setter Property="Width" Value="72"/>
+      <Setter Property="Height" Value="32"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ToggleButton">
+            <Grid x:Name="root" RenderTransformOrigin="0.5,0.5">
+              <Grid.RenderTransform>
+                <ScaleTransform ScaleX="1" ScaleY="1"/>
+              </Grid.RenderTransform>
+
+              <!-- Rectangle Track (matches DarkBtn / PrimaryBtn CornerRadius=7) -->
+              <Border x:Name="track" CornerRadius="7" BorderThickness="1">
+                <Border.Background>
+                  <SolidColorBrush Color="#252A40"/>
+                </Border.Background>
+                <Border.BorderBrush>
+                  <SolidColorBrush Color="#475073"/>
+                </Border.BorderBrush>
+                <Border.Effect>
+                  <DropShadowEffect Color="#10B981" BlurRadius="12" ShadowDepth="0" Opacity="0"/>
+                </Border.Effect>
+
+                <Grid>
+                  <!-- Subtle hover sheen (avoids fighting Storyboard BorderBrush precedence) -->
+                  <Border x:Name="hoverSheen" CornerRadius="6" Background="#14FFFFFF" Opacity="0"/>
+
+                  <!-- ON / OFF Labels inside track -->
+                  <TextBlock x:Name="onLabel" Text="ON" FontSize="10" FontWeight="Bold"
+                             Foreground="#ECFDF5" Opacity="0"
+                             HorizontalAlignment="Left" VerticalAlignment="Center"
+                             Margin="11,0,0,0.5"/>
+                  <TextBlock x:Name="offLabel" Text="OFF" FontSize="9.5" FontWeight="Bold"
+                             Foreground="#94A3B8" Opacity="1"
+                             HorizontalAlignment="Right" VerticalAlignment="Center"
+                             Margin="0,0,9,0.5"/>
+
+                  <!-- Sliding & Rolling Rounded-Square Thumb (20x20 diagonal 28.3px fits inside 30px track) -->
+                  <Border x:Name="thumb" Width="20" Height="20" CornerRadius="4"
+                          HorizontalAlignment="Left" VerticalAlignment="Center"
+                          Margin="5,0,0,0" RenderTransformOrigin="0.5,0.5">
+                    <Border.Background>
+                      <SolidColorBrush Color="#CBD5E1"/>
+                    </Border.Background>
+                    <Border.Effect>
+                      <DropShadowEffect Color="#000000" BlurRadius="6" ShadowDepth="1" Opacity="0.38"/>
+                    </Border.Effect>
+                    <Border.RenderTransform>
+                      <TransformGroup>
+                        <RotateTransform Angle="0"/>
+                        <TranslateTransform X="0"/>
+                      </TransformGroup>
+                    </Border.RenderTransform>
+                    <Path x:Name="powerIcon"
+                          Data="M12,3 L12,11 M18.36,6.64 A9,9 0 1 1 5.64,6.64"
+                          StrokeThickness="2.2" StrokeStartLineCap="Round"
+                          Width="11" Height="11" Stretch="Uniform"
+                          HorizontalAlignment="Center" VerticalAlignment="Center">
+                      <Path.Stroke>
+                        <SolidColorBrush Color="#475569"/>
+                      </Path.Stroke>
+                    </Path>
+                  </Border>
+                </Grid>
+              </Border>
+            </Grid>
+
+            <ControlTemplate.Triggers>
+              <!-- Smooth Rolling ON / OFF Transition with spring settle -->
+              <Trigger Property="IsChecked" Value="True">
+                <Trigger.EnterActions>
+                  <BeginStoryboard>
+                    <Storyboard>
+                      <DoubleAnimation Storyboard.TargetName="thumb"
+                                       Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(TranslateTransform.X)"
+                                       To="40" Duration="0:0:0.42">
+                        <DoubleAnimation.EasingFunction>
+                          <BackEase Amplitude="0.36" EasingMode="EaseOut"/>
+                        </DoubleAnimation.EasingFunction>
+                      </DoubleAnimation>
+                      <DoubleAnimation Storyboard.TargetName="thumb"
+                                       Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(RotateTransform.Angle)"
+                                       To="360" Duration="0:0:0.46">
+                        <DoubleAnimation.EasingFunction>
+                          <BackEase Amplitude="0.42" EasingMode="EaseOut"/>
+                        </DoubleAnimation.EasingFunction>
+                      </DoubleAnimation>
+                      <ColorAnimation Storyboard.TargetName="track" Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                      To="#059669" Duration="0:0:0.26"/>
+                      <ColorAnimation Storyboard.TargetName="track" Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
+                                      To="#34D399" Duration="0:0:0.26"/>
+                      <DoubleAnimation Storyboard.TargetName="track" Storyboard.TargetProperty="(UIElement.Effect).(DropShadowEffect.Opacity)"
+                                       To="0.48" Duration="0:0:0.28"/>
+                      <ColorAnimation Storyboard.TargetName="thumb" Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                      To="#FFFFFF" Duration="0:0:0.24"/>
+                      <ColorAnimation Storyboard.TargetName="powerIcon" Storyboard.TargetProperty="(Path.Stroke).(SolidColorBrush.Color)"
+                                      To="#059669" Duration="0:0:0.24"/>
+                      <DoubleAnimation Storyboard.TargetName="onLabel" Storyboard.TargetProperty="Opacity"
+                                       To="1" BeginTime="0:0:0.12" Duration="0:0:0.20"/>
+                      <DoubleAnimation Storyboard.TargetName="offLabel" Storyboard.TargetProperty="Opacity"
+                                       To="0" Duration="0:0:0.12"/>
+                    </Storyboard>
+                  </BeginStoryboard>
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                  <BeginStoryboard>
+                    <Storyboard>
+                      <DoubleAnimation Storyboard.TargetName="thumb"
+                                       Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(TranslateTransform.X)"
+                                       To="0" Duration="0:0:0.42">
+                        <DoubleAnimation.EasingFunction>
+                          <BackEase Amplitude="0.36" EasingMode="EaseOut"/>
+                        </DoubleAnimation.EasingFunction>
+                      </DoubleAnimation>
+                      <DoubleAnimation Storyboard.TargetName="thumb"
+                                       Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(RotateTransform.Angle)"
+                                       To="0" Duration="0:0:0.46">
+                        <DoubleAnimation.EasingFunction>
+                          <BackEase Amplitude="0.42" EasingMode="EaseOut"/>
+                        </DoubleAnimation.EasingFunction>
+                      </DoubleAnimation>
+                      <ColorAnimation Storyboard.TargetName="track" Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                      To="#252A40" Duration="0:0:0.26"/>
+                      <ColorAnimation Storyboard.TargetName="track" Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
+                                      To="#475073" Duration="0:0:0.26"/>
+                      <DoubleAnimation Storyboard.TargetName="track" Storyboard.TargetProperty="(UIElement.Effect).(DropShadowEffect.Opacity)"
+                                       To="0" Duration="0:0:0.22"/>
+                      <ColorAnimation Storyboard.TargetName="thumb" Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                      To="#CBD5E1" Duration="0:0:0.24"/>
+                      <ColorAnimation Storyboard.TargetName="powerIcon" Storyboard.TargetProperty="(Path.Stroke).(SolidColorBrush.Color)"
+                                      To="#475569" Duration="0:0:0.24"/>
+                      <DoubleAnimation Storyboard.TargetName="onLabel" Storyboard.TargetProperty="Opacity"
+                                       To="0" Duration="0:0:0.12"/>
+                      <DoubleAnimation Storyboard.TargetName="offLabel" Storyboard.TargetProperty="Opacity"
+                                       To="1" BeginTime="0:0:0.12" Duration="0:0:0.20"/>
+                    </Storyboard>
+                  </BeginStoryboard>
+                </Trigger.ExitActions>
+              </Trigger>
+
+              <Trigger Property="IsMouseOver" Value="True">
+                <Trigger.EnterActions>
+                  <BeginStoryboard>
+                    <Storyboard>
+                      <DoubleAnimation Storyboard.TargetName="hoverSheen" Storyboard.TargetProperty="Opacity"
+                                       To="1" Duration="0:0:0.14"/>
+                    </Storyboard>
+                  </BeginStoryboard>
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                  <BeginStoryboard>
+                    <Storyboard>
+                      <DoubleAnimation Storyboard.TargetName="hoverSheen" Storyboard.TargetProperty="Opacity"
+                                       To="0" Duration="0:0:0.14"/>
+                    </Storyboard>
+                  </BeginStoryboard>
+                </Trigger.ExitActions>
+              </Trigger>
+
+              <Trigger Property="IsPressed" Value="True">
+                <Trigger.EnterActions>
+                  <BeginStoryboard>
+                    <Storyboard>
+                      <DoubleAnimation Storyboard.TargetName="root" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                       To="0.94" Duration="0:0:0.08"/>
+                      <DoubleAnimation Storyboard.TargetName="root" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                       To="0.94" Duration="0:0:0.08"/>
+                    </Storyboard>
+                  </BeginStoryboard>
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                  <BeginStoryboard>
+                    <Storyboard>
+                      <DoubleAnimation Storyboard.TargetName="root" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                       To="1" Duration="0:0:0.14">
+                        <DoubleAnimation.EasingFunction>
+                          <CubicEase EasingMode="EaseOut"/>
+                        </DoubleAnimation.EasingFunction>
+                      </DoubleAnimation>
+                      <DoubleAnimation Storyboard.TargetName="root" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                       To="1" Duration="0:0:0.14">
+                        <DoubleAnimation.EasingFunction>
+                          <CubicEase EasingMode="EaseOut"/>
+                        </DoubleAnimation.EasingFunction>
+                      </DoubleAnimation>
+                    </Storyboard>
+                  </BeginStoryboard>
+                </Trigger.ExitActions>
+              </Trigger>
+
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="root" Property="Opacity" Value="0.55"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
     <!-- Crisp Solid White Logo Frame so colorful cyan/blue logo details pop -->
     <Style TargetType="Border" x:Key="LogoBadge">
       <Setter Property="Background" Value="White"/>
@@ -237,7 +440,7 @@
       </Grid.ColumnDefinitions>
 
       <!-- Left Navigation Sidebar -->
-      <Border Grid.Column="0" Background="{StaticResource SidebarBrush}" BorderBrush="{StaticResource BorderBrushSubtle}" BorderThickness="0,0,1,0" Padding="12,16,12,12">
+      <Border Grid.Column="0" Panel.ZIndex="10" Background="{StaticResource SidebarBrush}" BorderBrush="{StaticResource BorderBrushSubtle}" BorderThickness="0,0,1,0" Padding="12,16,12,12">
         <Grid>
           <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -331,7 +534,7 @@
         </Grid.RowDefinitions>
 
         <!-- Clean Flat Top Header Bar -->
-        <Border Grid.Row="0" Background="#141724" BorderBrush="{StaticResource BorderBrushSubtle}" BorderThickness="0,0,0,1" Padding="22,12,22,12">
+        <Border Grid.Row="0" Panel.ZIndex="10" Background="#141724" BorderBrush="{StaticResource BorderBrushSubtle}" BorderThickness="0,0,0,1" Padding="22,12,22,12">
           <Grid>
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="*"/>
@@ -339,18 +542,29 @@
             </Grid.ColumnDefinitions>
             <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
               <TextBlock x:Name="PageTitleText" Text="Overview" FontSize="18" FontWeight="Bold" VerticalAlignment="Center"/>
-              <Border x:Name="StatusPill" Margin="12,0,0,0" Height="22" CornerRadius="11" Padding="10,0" Background="#14352B" BorderBrush="#10B981" BorderThickness="1" VerticalAlignment="Center">
-                <TextBlock x:Name="StatusText" Text="Starting..." FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource GreenBrush}" VerticalAlignment="Center"/>
+              <Border x:Name="StatusPill" Margin="12,0,0,0" Height="22" CornerRadius="11" Padding="9,0,10,0"
+                      BorderThickness="1" VerticalAlignment="Center" ClipToBounds="True">
+                <Border.Background>
+                  <SolidColorBrush Color="#14352B"/>
+                </Border.Background>
+                <Border.BorderBrush>
+                  <SolidColorBrush Color="#34D399"/>
+                </Border.BorderBrush>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                  <Ellipse x:Name="StatusDot" Width="6" Height="6" Margin="0,0,6,0" VerticalAlignment="Center">
+                    <Ellipse.Fill>
+                      <SolidColorBrush Color="#34D399"/>
+                    </Ellipse.Fill>
+                  </Ellipse>
+                  <StackPanel x:Name="StatusCharsPanel" Orientation="Horizontal" VerticalAlignment="Center"/>
+                </StackPanel>
               </Border>
             </StackPanel>
             <!-- Uniform Height=32 Action Controls with Icons & ToolTips -->
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-              <Button x:Name="ToggleServerBtn" Click="OnToggleServer" Style="{StaticResource DarkBtn}" Margin="0,0,8,0" MinWidth="82" ToolTip="Start or stop the Wi-Fi server">
-                <StackPanel Orientation="Horizontal">
-                  <Path x:Name="ToggleServerIcon" Data="M6,6 L18,6 L18,18 L6,18 Z" Fill="{StaticResource RedBrush}" Width="11" Height="11" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center"/>
-                  <TextBlock x:Name="ToggleServerLabel" Text="Stop" VerticalAlignment="Center"/>
-                </StackPanel>
-              </Button>
+              <ToggleButton x:Name="ToggleServerBtn" Click="OnToggleServer" Style="{StaticResource AnimatedPowerSwitch}"
+                            Margin="0,0,10,0" ToolTip="Start or stop the Wi-Fi server"
+                            AutomationProperties.Name="Toggle OpenRemote server"/>
               <Button Click="OnRestartServer" Style="{StaticResource DarkBtn}" Margin="0,0,8,0" MinWidth="84" ToolTip="Reload server &amp; auto-discovery">
                 <StackPanel Orientation="Horizontal">
                   <Path Data="M21,12 A9,9 0 1 1 18.3,5.6 M21,3 L21,8 L16,8" Stroke="{StaticResource SkyBrush}" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeLineJoin="Round" Width="13" Height="13" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center"/>
@@ -896,6 +1110,29 @@
               </StackPanel>
             </Border>
 
+            <Border Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrushSubtle}" BorderThickness="1" CornerRadius="12" Padding="16" Margin="0,0,0,12">
+              <StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                  <TextBlock Text="What's New" FontSize="14.5" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" VerticalAlignment="Center"/>
+                  <Border Background="#15352C" Height="20" CornerRadius="5" Padding="8,0" Margin="8,0,0,0" VerticalAlignment="Center">
+                    <TextBlock x:Name="AboutWhatsNewBadge" Text="v0.0.1" FontSize="10.5" FontWeight="Bold" Foreground="#6EE7B7" VerticalAlignment="Center"/>
+                  </Border>
+                </StackPanel>
+                <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource MutedBrush}" LineHeight="18" Margin="0,1">
+                  <Run Text="• First Release (v0.0.1):" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                  <Run Text=" Unified Windows desktop app (Overview, Remotes, Settings, Logs, About) with dark Indigo-Slate theme, minimalist logo, QR pairing, and persistent time-filtered Logs."/>
+                </TextBlock>
+                <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource MutedBrush}" LineHeight="18" Margin="0,3,0,1">
+                  <Run Text="• Precision TrackPad, Keyboard &amp; Live Screen:" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                  <Run Text=" 1/2-finger gestures, tap-to-select/long-press modifiers, PC Caps Lock indicator, MJPEG live screen with zoom/pan/Tap Click, and Save/Fullscreen support."/>
+                </TextBlock>
+                <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource MutedBrush}" LineHeight="18" Margin="0,3,0,0">
+                  <Run Text="• Everyday Utilities:" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                  <Run Text=" Media Now-Playing, Wake-on-LAN guide, two-way clipboard sync, installed app launcher, fixed-height File Browser, and customizable bottom navigation bar."/>
+                </TextBlock>
+              </StackPanel>
+            </Border>
+
             <Grid Margin="0,0,0,12">
               <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
@@ -932,29 +1169,6 @@
                 </StackPanel>
               </Border>
             </Grid>
-
-            <Border Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrushSubtle}" BorderThickness="1" CornerRadius="12" Padding="16" Margin="0,0,0,12">
-              <StackPanel>
-                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                  <TextBlock Text="What's New" FontSize="14.5" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" VerticalAlignment="Center"/>
-                  <Border Background="#15352C" Height="20" CornerRadius="5" Padding="8,0" Margin="8,0,0,0" VerticalAlignment="Center">
-                    <TextBlock x:Name="AboutWhatsNewBadge" Text="v0.0.1" FontSize="10.5" FontWeight="Bold" Foreground="#6EE7B7" VerticalAlignment="Center"/>
-                  </Border>
-                </StackPanel>
-                <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource MutedBrush}" LineHeight="18" Margin="0,1">
-                  <Run Text="• First Release (v0.0.1):" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
-                  <Run Text=" Unified Windows desktop app (Overview, Remotes, Settings, Logs, About) with dark Indigo-Slate theme, minimalist logo, QR pairing, and persistent time-filtered Logs."/>
-                </TextBlock>
-                <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource MutedBrush}" LineHeight="18" Margin="0,3,0,1">
-                  <Run Text="• Precision TrackPad, Keyboard &amp; Live Screen:" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
-                  <Run Text=" 1/2-finger gestures, tap-to-select/long-press modifiers, PC Caps Lock indicator, MJPEG live screen with zoom/pan/Tap Click, and Save/Fullscreen support."/>
-                </TextBlock>
-                <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource MutedBrush}" LineHeight="18" Margin="0,3,0,0">
-                  <Run Text="• Everyday Utilities:" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
-                  <Run Text=" Media Now-Playing, Wake-on-LAN guide, two-way clipboard sync, installed app launcher, fixed-height File Browser, and customizable bottom navigation bar."/>
-                </TextBlock>
-              </StackPanel>
-            </Border>
 
             <Grid>
               <Grid.ColumnDefinitions>

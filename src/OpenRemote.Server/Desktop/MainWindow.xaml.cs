@@ -7,6 +7,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
 using System.Windows.Media.Effects;
 using System.Windows.Threading;
 using OpenRemote.Core.Config;
@@ -119,20 +120,62 @@ public partial class MainWindow : Window
         return br;
     }
 
+    private int _lastNavIndex;
+
+    private static void AnimateTabSwitch(UIElement target, int direction, double offsetY, int durationMs)
+    {
+        var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
+        if (target.RenderTransform is not TranslateTransform shift)
+        {
+            shift = new TranslateTransform();
+            target.RenderTransform = shift;
+        }
+        shift.BeginAnimation(TranslateTransform.YProperty,
+            new DoubleAnimation(direction * offsetY, 0, TimeSpan.FromMilliseconds(durationMs)) { EasingFunction = ease });
+        target.BeginAnimation(UIElement.OpacityProperty,
+            new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(Math.Max(140, durationMs - 30))) { EasingFunction = ease });
+    }
+
     private void OnNavChanged(object sender, RoutedEventArgs e)
     {
         if (!IsLoaded) return;
-        TabOverview.Visibility = NavOverview.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
-        TabRemotes.Visibility = NavRemotes.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
-        TabSettings.Visibility = NavSettings.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
-        TabLogs.Visibility = NavLogs.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
-        TabAbout.Visibility = NavAbout.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
 
-        PageTitleText.Text = NavOverview.IsChecked == true ? "Overview"
-            : NavRemotes.IsChecked == true ? "Remotes"
-            : NavSettings.IsChecked == true ? "Settings"
-            : NavLogs.IsChecked == true ? "Logs"
-            : "About";
+        var newIndex = NavOverview.IsChecked == true ? 0
+            : NavRemotes.IsChecked == true ? 1
+            : NavSettings.IsChecked == true ? 2
+            : NavLogs.IsChecked == true ? 3
+            : 4;
+
+        TabOverview.Visibility = newIndex == 0 ? Visibility.Visible : Visibility.Collapsed;
+        TabRemotes.Visibility = newIndex == 1 ? Visibility.Visible : Visibility.Collapsed;
+        TabSettings.Visibility = newIndex == 2 ? Visibility.Visible : Visibility.Collapsed;
+        TabLogs.Visibility = newIndex == 3 ? Visibility.Visible : Visibility.Collapsed;
+        TabAbout.Visibility = newIndex == 4 ? Visibility.Visible : Visibility.Collapsed;
+
+        PageTitleText.Text = newIndex switch
+        {
+            0 => "Overview",
+            1 => "Remotes",
+            2 => "Settings",
+            3 => "Logs",
+            _ => "About"
+        };
+
+        if (newIndex != _lastNavIndex)
+        {
+            var direction = newIndex > _lastNavIndex ? 1 : -1;
+            _lastNavIndex = newIndex;
+            UIElement activeTab = newIndex switch
+            {
+                0 => TabOverview,
+                1 => TabRemotes,
+                2 => TabSettings,
+                3 => TabLogs,
+                _ => TabAbout
+            };
+            AnimateTabSwitch(activeTab, direction, offsetY: 20, durationMs: 260);
+            AnimateTabSwitch(PageTitleText, direction, offsetY: 8, durationMs: 200);
+        }
 
         if (NavRemotes.IsChecked == true) RefreshRemotesList();
         if (NavLogs.IsChecked == true) { _logsDirty = true; FlushLogsIfDirty(); }
@@ -364,6 +407,133 @@ public partial class MainWindow : Window
         }).ToList();
     }
 
+    private string? _lastStatusLabel;
+    private bool? _lastStatusRunning;
+    private int _statusAnimToken;
+    private readonly SolidColorBrush _statusTextBrush = new(WpfColor.FromRgb(52, 211, 153));
+
+    private void RenderStatusChars(string label, bool animateIn)
+    {
+        StatusCharsPanel.Children.Clear();
+        var easeOut = new CubicEase { EasingMode = EasingMode.EaseOut };
+        var pullEase = new BackEase { Amplitude = 0.28, EasingMode = EasingMode.EaseOut };
+
+        for (var i = 0; i < label.Length; i++)
+        {
+            var ch = label[i] == ' ' ? "\u00A0" : label[i].ToString();
+            var shift = new TranslateTransform(0, animateIn ? 14 : 0);
+            var tb = new TextBlock
+            {
+                Text = ch,
+                FontSize = 11,
+                FontWeight = FontWeights.SemiBold,
+                Foreground = _statusTextBrush,
+                VerticalAlignment = VerticalAlignment.Center,
+                Opacity = animateIn ? 0 : 1,
+                RenderTransform = shift
+            };
+            StatusCharsPanel.Children.Add(tb);
+
+            if (animateIn)
+            {
+                var delay = TimeSpan.FromMilliseconds(i * 34);
+                shift.BeginAnimation(TranslateTransform.YProperty,
+                    new DoubleAnimation(14, 0, TimeSpan.FromMilliseconds(260)) { BeginTime = delay, EasingFunction = pullEase });
+                tb.BeginAnimation(UIElement.OpacityProperty,
+                    new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(180)) { BeginTime = delay, EasingFunction = easeOut });
+            }
+        }
+    }
+
+    private void UpdateStatusPill(string label, bool isRunning, string? tooltip)
+    {
+        StatusPill.ToolTip = tooltip;
+        if (_lastStatusLabel == label && _lastStatusRunning == isRunning)
+            return;
+
+        var firstPaint = _lastStatusLabel is null;
+        _lastStatusLabel = label;
+        _lastStatusRunning = isRunning;
+        var token = ++_statusAnimToken;
+
+        var targetFg = isRunning ? WpfColor.FromRgb(52, 211, 153) : WpfColor.FromRgb(251, 113, 133);
+        var targetBg = isRunning ? WpfColor.FromRgb(20, 53, 43) : WpfColor.FromRgb(52, 25, 37);
+        var targetBorder = targetFg;
+
+        var pillBg = StatusPill.Background as SolidColorBrush;
+        if (pillBg is null || pillBg.IsFrozen) { pillBg = new SolidColorBrush(targetBg); StatusPill.Background = pillBg; }
+        var pillBorder = StatusPill.BorderBrush as SolidColorBrush;
+        if (pillBorder is null || pillBorder.IsFrozen) { pillBorder = new SolidColorBrush(targetBorder); StatusPill.BorderBrush = pillBorder; }
+        var dotFill = StatusDot.Fill as SolidColorBrush;
+        if (dotFill is null || dotFill.IsFrozen) { dotFill = new SolidColorBrush(targetFg); StatusDot.Fill = dotFill; }
+
+        if (firstPaint)
+        {
+            pillBg.Color = targetBg;
+            pillBorder.Color = targetBorder;
+            dotFill.Color = targetFg;
+            _statusTextBrush.Color = targetFg;
+            RenderStatusChars(label, animateIn: false);
+        }
+        else
+        {
+            var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
+            var colorDur = TimeSpan.FromMilliseconds(240);
+            pillBg.BeginAnimation(SolidColorBrush.ColorProperty, new ColorAnimation(targetBg, colorDur) { EasingFunction = ease });
+            pillBorder.BeginAnimation(SolidColorBrush.ColorProperty, new ColorAnimation(targetBorder, colorDur) { EasingFunction = ease });
+            dotFill.BeginAnimation(SolidColorBrush.ColorProperty, new ColorAnimation(targetFg, colorDur) { EasingFunction = ease });
+            _statusTextBrush.BeginAnimation(SolidColorBrush.ColorProperty, new ColorAnimation(targetFg, colorDur) { EasingFunction = ease });
+
+            var oldCount = StatusCharsPanel.Children.Count;
+            if (oldCount == 0)
+            {
+                RenderStatusChars(label, animateIn: true);
+            }
+            else
+            {
+                var easeIn = new CubicEase { EasingMode = EasingMode.EaseIn };
+                for (var i = 0; i < oldCount; i++)
+                {
+                    if (StatusCharsPanel.Children[i] is not TextBlock oldTb) continue;
+                    if (oldTb.RenderTransform is not TranslateTransform oldShift)
+                    {
+                        oldShift = new TranslateTransform();
+                        oldTb.RenderTransform = oldShift;
+                    }
+
+                    var delay = TimeSpan.FromMilliseconds(i * 18);
+                    oldShift.BeginAnimation(TranslateTransform.YProperty,
+                        new DoubleAnimation(0, -12, TimeSpan.FromMilliseconds(110)) { BeginTime = delay, EasingFunction = easeIn });
+                    var fadeOut = new DoubleAnimation(1, 0, TimeSpan.FromMilliseconds(100)) { BeginTime = delay };
+                    if (i == oldCount - 1)
+                    {
+                        fadeOut.Completed += (_, _) =>
+                        {
+                            if (_statusAnimToken != token) return;
+                            RenderStatusChars(label, animateIn: true);
+                        };
+                    }
+                    oldTb.BeginAnimation(UIElement.OpacityProperty, fadeOut);
+                }
+            }
+        }
+
+        if (isRunning)
+        {
+            var pulse = new DoubleAnimation(1.0, 0.35, TimeSpan.FromMilliseconds(1100))
+            {
+                AutoReverse = true,
+                RepeatBehavior = RepeatBehavior.Forever,
+                EasingFunction = new SineEase { EasingMode = EasingMode.EaseInOut }
+            };
+            StatusDot.BeginAnimation(UIElement.OpacityProperty, pulse);
+        }
+        else
+        {
+            StatusDot.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(1.0, TimeSpan.FromMilliseconds(180)));
+        }
+    }
+
     private void RefreshLiveState()
     {
         var cfg = _app.ConfigStore.Current;
@@ -375,24 +545,18 @@ public partial class MainWindow : Window
 
         if (_app.WebHost.IsRunning)
         {
-            StatusText.Text = "Running";
-            StatusText.Foreground = OnlineBrush;
-            StatusPill.Background = OnlinePillBg;
-            StatusPill.BorderBrush = OnlineBrush;
-            ToggleServerLabel.Text = "Stop";
-            ToggleServerIcon.Data = System.Windows.Media.Geometry.Parse("M6,6 L18,6 L18,18 L6,18 Z");
-            ToggleServerIcon.Fill = RedBrush;
+            UpdateStatusPill("Running", true, null);
+            if (ToggleServerBtn.IsChecked != true)
+                ToggleServerBtn.IsChecked = true;
+            ToggleServerBtn.ToolTip = "Stop the Wi-Fi server";
         }
         else
         {
-            StatusText.Text = _userStopped || string.IsNullOrEmpty(_app.WebHost.LastError) ? "Stopped" : "Error";
-            StatusText.ToolTip = _app.WebHost.LastError;
-            StatusText.Foreground = RedBrush;
-            StatusPill.Background = ErrorPillBg;
-            StatusPill.BorderBrush = RedBrush;
-            ToggleServerLabel.Text = "Start";
-            ToggleServerIcon.Data = System.Windows.Media.Geometry.Parse("M6,4 L20,12 L6,20 Z");
-            ToggleServerIcon.Fill = OnlineBrush;
+            var stoppedLabel = _userStopped || string.IsNullOrEmpty(_app.WebHost.LastError) ? "Stopped" : "Error";
+            UpdateStatusPill(stoppedLabel, false, _app.WebHost.LastError);
+            if (ToggleServerBtn.IsChecked != false)
+                ToggleServerBtn.IsChecked = false;
+            ToggleServerBtn.ToolTip = "Start the Wi-Fi server";
         }
 
         if (ClientUrlBox.Text != clientUrl)
