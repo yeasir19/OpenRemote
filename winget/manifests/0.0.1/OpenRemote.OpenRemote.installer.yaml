@@ -19,13 +19,13 @@ InstallerSwitches:
 UpgradeBehavior: install
 ElevationRequirement: elevatesSelf
 ProductCode: '{D5516780-156F-4AE0-8A1D-DD4CE3815C1D}_is1'
-ReleaseDate: 2026-12-26
+ReleaseDate: 2027-01-01
 Installers:
 - Architecture: x64
   InstallerUrl: https://github.com/yeasir19/OpenRemote/releases/download/v0.0.1/OpenRemote-Setup-x64.exe
-  InstallerSha256: BE5D5A5B2E483B9EBF1340FF0428C52CB4A82FD8181B49A77A1A5C2BB3F8261E
+  InstallerSha256: 81DF66513ED13C0E5601C0660C913724B0231F5A08CEF4A0E38A89539CE803CB
 - Architecture: x86
   InstallerUrl: https://github.com/yeasir19/OpenRemote/releases/download/v0.0.1/OpenRemote-Setup-x86.exe
-  InstallerSha256: 10BC843D5DC467DB27454884617A5A9B7CFB06B15B5276A434F9B268A6623982
+  InstallerSha256: C76557854E07DA6608B27B202AC17A4BECE37C6987B3AF18EBECE2F2330B1595
 ManifestType: installer
 ManifestVersion: 1.9.0
