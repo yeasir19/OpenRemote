@@ -879,7 +879,12 @@
     const pad = $("touchpad");
     const padShell = $("laptopPad");
     const dragBadge = $("dragIndicator");
+    const btnPcMode = $("btnPcMode");
+    const touchpadHint = $("touchpadHint");
+    const pcModeHint = $("pcModeHint");
     const pts = new Map();
+    const heldMouseButtons = new Set();
+    let isPcLocked = false;
     let startTime = 0;
     let movedDist = 0;
     let maxTouches = 0;
@@ -935,6 +940,60 @@
       if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
     }
 
+    function buttonNameFromEvent(e) {
+      if (e.button === 1) return "middle";
+      if (e.button === 2) return "right";
+      return "left";
+    }
+
+    function releaseHeldMouseButtons() {
+      for (const btn of heldMouseButtons) {
+        sendWs({ type: "mouseup", button: btn });
+      }
+      heldMouseButtons.clear();
+    }
+
+    function setPcLockUi(locked) {
+      isPcLocked = locked;
+      padShell.classList.toggle("pc-locked", locked);
+      if (btnPcMode) {
+        btnPcMode.classList.toggle("active", locked);
+        btnPcMode.textContent = locked ? "Exit (Esc)" : "PC Mode";
+      }
+      if (touchpadHint) touchpadHint.classList.toggle("hidden", locked);
+      if (pcModeHint) pcModeHint.classList.toggle("hidden", !locked);
+      if (!locked) {
+        releaseHeldMouseButtons();
+        endDrag();
+      }
+    }
+
+    if (btnPcMode && pad.requestPointerLock) {
+      btnPcMode.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (document.pointerLockElement === pad) {
+          document.exitPointerLock?.();
+        } else {
+          try {
+            const p = pad.requestPointerLock();
+            if (p && typeof p.catch === "function") {
+              p.catch(() => showToast("Could not lock pointer — try clicking PC Mode again."));
+            }
+          } catch {
+            showToast("Pointer Lock is not supported in this browser.");
+          }
+        }
+      });
+    }
+
+    document.addEventListener("pointerlockchange", () => {
+      setPcLockUi(document.pointerLockElement === pad);
+    });
+    document.addEventListener("pointerlockerror", () => {
+      setPcLockUi(false);
+      showToast("Pointer Lock unavailable in this browser context.");
+    });
+
     function endDrag() {
       if (!isDragging) return;
       isDragging = false;
@@ -942,11 +1001,38 @@
       dragBadge.classList.add("hidden");
       sendWs({ type: "mouseup", button: "left" });
     }
-    activeDragEnd = endDrag;
-    window.addEventListener("blur", endDrag);
+    activeDragEnd = () => {
+      endDrag();
+      releaseHeldMouseButtons();
+      if (document.pointerLockElement === pad) document.exitPointerLock?.();
+    };
+    window.addEventListener("blur", activeDragEnd);
+
+    pad.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+    });
+
+    // Smooth mouse-wheel / laptop 2-finger scroll support (PC browsers only; touch uses 2-finger gesture)
+    pad.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      if (Math.abs(e.deltaY) > 0.2 || Math.abs(e.deltaX) > 0.2) {
+        pendingScrollY -= e.deltaY * 1.1;
+        pendingScrollX += e.deltaX * 1.1;
+        scheduleFlush();
+      }
+    }, { passive: false });
 
     pad.addEventListener("pointerdown", (e) => {
-      if (e.target.closest("#btnPadHelp")) return;
+      if (e.target.closest("#btnPadHelp, #btnPcMode")) return;
+
+      if (isPcLocked) {
+        e.preventDefault();
+        const btn = buttonNameFromEvent(e);
+        heldMouseButtons.add(btn);
+        sendWs({ type: "mousedown", button: btn }) || sendAction("openremote.input", "input.click", { button: btn });
+        return;
+      }
+
       pad.setPointerCapture(e.pointerId);
       pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
       maxTouches = Math.max(maxTouches, pts.size);
@@ -956,15 +1042,18 @@
         movedDist = 0;
         lastSingle = { x: e.clientX, y: e.clientY };
         clearHoldTimer();
-        holdTimer = setTimeout(() => {
-          if (pts.size === 1 && movedDist < 10 && maxTouches === 1) {
-            isDragging = true;
-            haptic(14);
-            padShell.classList.add("dragging");
-            dragBadge.classList.remove("hidden");
-            sendWs({ type: "mousedown", button: "left" });
-          }
-        }, 280);
+        // Keep 280ms touch-hold drag ONLY for touch/pen so PC mouse clicks never get stuck dragging
+        if (e.pointerType !== "mouse") {
+          holdTimer = setTimeout(() => {
+            if (pts.size === 1 && movedDist < 10 && maxTouches === 1) {
+              isDragging = true;
+              haptic(14);
+              padShell.classList.add("dragging");
+              dragBadge.classList.remove("hidden");
+              sendWs({ type: "mousedown", button: "left" });
+            }
+          }, 280);
+        }
       } else {
         clearHoldTimer();
         if (pts.size === 2) {
@@ -979,6 +1068,19 @@
     });
 
     pad.addEventListener("pointermove", (e) => {
+      if (isPcLocked) {
+        const dx = e.movementX || 0;
+        const dy = e.movementY || 0;
+        const step = Math.hypot(dx, dy);
+        if (step > 0.08) {
+          const accel = Math.min(2.15, 0.92 + step * 0.032) * localSpeed;
+          pendingDx += dx * accel;
+          pendingDy += dy * accel;
+          scheduleFlush();
+        }
+        return;
+      }
+
       if (!pts.has(e.pointerId)) return;
       pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
@@ -1031,6 +1133,16 @@
     });
 
     const onUp = (e) => {
+      if (isPcLocked) {
+        e.preventDefault();
+        const btn = buttonNameFromEvent(e);
+        if (heldMouseButtons.has(btn)) {
+          heldMouseButtons.delete(btn);
+          sendWs({ type: "mouseup", button: btn });
+        }
+        return;
+      }
+
       if (!pts.has(e.pointerId)) return;
       pts.delete(e.pointerId);
       if (pts.size === 0) {
@@ -1643,6 +1755,16 @@
     });
 
     const onUp = (e) => {
+      if (isPcLocked) {
+        e.preventDefault();
+        const btn = buttonNameFromEvent(e);
+        if (heldMouseButtons.has(btn)) {
+          heldMouseButtons.delete(btn);
+          sendWs({ type: "mouseup", button: btn });
+        }
+        return;
+      }
+
       if (!pts.has(e.pointerId)) return;
       pts.delete(e.pointerId);
       if (pts.size === 0) {

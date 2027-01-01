@@ -3,7 +3,7 @@ namespace OpenRemote.Core.Config;
 public static class AppInfo
 {
     public const string Name = "OpenRemote";
-    public const string Version = "0.0.1";
+    public const string Version = "0.0.2";
     public const string Tagline = "Free, open local network (Wi-Fi / LAN) PC remote control";
     public const string License = "MIT License";
     public const string GitHubRepoUrl = "https://github.com/yeasir19/OpenRemote";

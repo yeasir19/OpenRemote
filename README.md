@@ -30,7 +30,7 @@
 
 ---
 
-**OpenRemote** (`v0.0.1`) is a free, open-source `.NET 10` local network (Wi-Fi / LAN) remote-control server for **Windows 10 and Windows 11** with an installable mobile/browser PWA client (`/client`) — **zero paywalls, zero cloud accounts, zero telemetry, and zero external NuGet dependencies**.
+**OpenRemote** (`v0.0.2`) is a free, open-source `.NET 10` local network (Wi-Fi / LAN) remote-control server for **Windows 10 and Windows 11** with an installable mobile/browser PWA client (`/client`) — **zero paywalls, zero cloud accounts, zero telemetry, and zero external NuGet dependencies**.
 
 ---
 
@@ -76,11 +76,9 @@ Verify download integrity in PowerShell:
 Get-FileHash .\OpenRemote-Setup-x64.exe -Algorithm SHA256
 ```
 
-> **Windows SmartScreen / Smart App Control:** Release `v0.0.1` installers are currently **unsigned** while we apply for free open-source code signing through **SignPath Foundation** (see [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md)). Always verify the SHA-256 hash against the matching `.sha256` asset on the [GitHub Releases](https://github.com/yeasir19/OpenRemote/releases/latest) page. On Windows 11 PCs with **Smart App Control** enabled, unsigned apps are blocked until signed; you can also build and run directly from source below.
-
 ---
 
-## Key Features (`v0.0.1`)
+## Key Features (`v0.0.2`)
 
 ### Unified Windows Desktop App (`OpenRemote.exe`)
 - **Modern Dark Indigo-Slate UI:** Five clean sidebar tabs (`Overview`, `Remotes`, `Settings`, `Logs`, `About`), uniform button sizing, minimalist squircle logo, and a matching footer **`Exit OpenRemote`** button with in-app exit confirmation.
@@ -92,7 +90,7 @@ Get-FileHash .\OpenRemote-Setup-x64.exe -Algorithm SHA256
 - **System Tray, Auto-Updater & Admin Elevation:** Live status tooltip, dynamic `Start`/`Stop Server` menu, **automatic GitHub Releases updater** (architecture-aware Full/Slim selection + SHA-256 verification + silent upgrade), `requireAdministrator` manifest for Task Manager/UIPI input support, and elevated Task Scheduler logon startup (`OpenRemote`).
 
 ### Mobile & Browser Remote Client (`/client`, installable PWA)
-- **TrackPad:** 1-finger move, tap, double-tap, tap-and-hold drag (auto-releases on disconnect/blur); 2-finger mode-locked scroll & pinch zoom, right-click; integrated `Left | • Mid | Right` bar; HTTP fallback when WS reconnects.
+- **TrackPad:** 1-finger move, tap, double-tap, tap-and-hold drag (auto-releases on disconnect/blur); 2-finger mode-locked scroll & pinch zoom, right-click; integrated `Left | • Mid | Right` bar; HTTP fallback when WS reconnects; plus desktop-only **`PC Mode` (Pointer Lock)** with unlimited cursor control, mouse-wheel scroll, and real right/middle click & drag.
 - **Live Typing Bar & Smart Keyboard:** Typewriter demo text, IME/autocorrect/paste-safe `Live` typing, `?` button guide modal, full ANSI layout with **live PC Caps Lock indicator**, Numpad, Shortcuts, and an inline **Keyboard Instructions** card.
   - **Tap** `Ctrl`/`Shift`/`Alt` once to select, tap again to deselect (no accidental lock on double-tap).
   - **Long-press (`450ms`)** to hold/lock (`*`) until tapped again.
@@ -128,11 +126,10 @@ OpenRemote/
 │       └── Web/                    # Endpoints, WebSocketHandler, WebSecurity, wwwroot/client
 ├── tests/
 │   └── OpenRemote.Tests/           # Standalone unit & HTTP/WebSocket integration test suite
-├── Directory.Build.props           # Shared .NET 10 Windows settings & metadata (v0.0.1)
+├── Directory.Build.props           # Shared .NET 10 Windows settings & metadata (v0.0.2)
 ├── OpenRemote.sln
 ├── CHANGELOG.md
 ├── CODE_OF_CONDUCT.md
-├── CODE_SIGNING_POLICY.md          # Code signing policy (SignPath Foundation)
 ├── CONTRIBUTING.md
 ├── LICENSE
 ├── PRIVACY.md
@@ -174,5 +171,4 @@ Requires [Inno Setup 6](https://jrsoftware.org/isdl.php) (auto-installed via Win
 
 - Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF_CONDUCT.md).
 - To report a security issue, please follow [SECURITY.md](SECURITY.md).
-- For release integrity and code signing details, see [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md).
 - Licensed under the **[MIT License](LICENSE)** — see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for platform details.

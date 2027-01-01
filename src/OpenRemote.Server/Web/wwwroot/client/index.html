@@ -66,12 +66,20 @@
         <div class="view active" data-remote="openremote.input">
           <div id="laptopPad" class="laptop-pad">
             <div id="touchpad" class="touchpad">
+              <button id="btnPcMode" type="button" class="pad-pc-btn" title="Lock mouse for unlimited PC-to-PC cursor control (Esc to exit)" aria-label="PC Mode">PC Mode</button>
               <button id="btnPadHelp" class="pad-help-btn" title="TrackPad Guide" aria-label="TrackPad Guide">?</button>
-              <div class="touchpad-hint">
+              <div id="touchpadHint" class="touchpad-hint">
                 <div class="hint-title">TrackPad</div>
                 <div class="hint-lines">
                   <div><b>1 Finger</b> &middot; Move &amp; Click</div>
                   <div><b>2 Fingers</b> &middot; Scroll &amp; Right-Click</div>
+                </div>
+              </div>
+              <div id="pcModeHint" class="touchpad-hint pc-mode-hint hidden">
+                <div class="hint-title">PC Mode Active</div>
+                <div class="hint-lines">
+                  <div><b>Move, Click, Drag &amp; Scroll</b> freely</div>
+                  <div>Press <b>Esc</b> to exit</div>
                 </div>
               </div>
               <div id="dragIndicator" class="drag-indicator hidden">Dragging</div>
@@ -612,7 +620,7 @@
             <button id="btnOpenAppModal" class="btn primary full">Install App</button>
             <button id="btnLogout" class="btn danger hidden">Unpair</button>
           </div>
-          <div id="clientVersionFoot" class="ver-foot">OpenRemote v0.0.1 &bull; Local Network (Wi-Fi / LAN)</div>
+          <div id="clientVersionFoot" class="ver-foot">OpenRemote v0.0.2 &bull; Local Network (Wi-Fi / LAN)</div>
         </div>
       </div>
     </div>

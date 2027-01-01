@@ -309,6 +309,13 @@ button:focus:not(:focus-visible) { outline: none; }
   border-color: var(--cyan);
   box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.28) inset;
 }
+.laptop-pad.pc-locked {
+  border-color: var(--green, #34d399);
+  box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.28) inset;
+}
+.laptop-pad.pc-locked .touchpad {
+  cursor: none;
+}
 .touchpad {
   flex: 1;
   display: grid;
@@ -316,6 +323,36 @@ button:focus:not(:focus-visible) { outline: none; }
   touch-action: none;
   user-select: none;
   position: relative;
+}
+/* Hidden on phones/tablets so touch UX stays completely clean and unchanged */
+.pad-pc-btn {
+  display: none;
+  position: absolute;
+  top: 12px; left: 12px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  align-items: center;
+  gap: 6px;
+  background: rgba(22, 33, 56, 0.88);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  z-index: 2;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.pad-pc-btn:hover { color: var(--text); border-color: var(--cyan); }
+.pad-pc-btn.active {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: #34d399;
+  color: #6ee7b7;
+}
+.pc-mode-hint .hint-title { color: #34d399; }
+@media (hover: hover) and (pointer: fine) {
+  .pad-pc-btn { display: inline-flex; }
+  .drag-indicator { top: 48px; }
 }
 .pad-help-btn {
   position: absolute;

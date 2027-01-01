@@ -4,6 +4,26 @@ All notable changes to **OpenRemote** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.2] - 2027-01-01
+
+### Added
+- **Desktop `PC Mode` (Pointer Lock) on TrackPad:** Mouse-only `PC Mode` button (hidden on phones/tablets so touch UX stays untouched) enabling unlimited PC-to-PC cursor movement without holding left-click, real Left/Right/Middle click & drag, safe release on `Esc`/blur/tab switch, and `wheel` scroll support.
+- **Animated Controls & Window Transitions:**
+  - Rectangular rolling **`ON`/`OFF`** power toggle switch with spring settle (`BackEase`).
+  - Character-by-character pull-up **`Running` / `Stopped`** status pill with pulsing dot.
+  - Smooth directional window/tab switch animations on both the Desktop app and Client WebUI (`sw.js` → `openremote-client-v22`, honors `prefers-reduced-motion`).
+- **README Screenshots:** Added Desktop (`Overview`, `Remotes`) and Web Client (`TrackPad`) screenshots in `docs/screenshots/`.
+
+### Changed
+- Standardized wording from `"local Wi-Fi"` to **`local network (Wi-Fi / LAN)`** across the app, installer, docs, WinGet manifests, and GitHub repo description.
+- Reorganized **About** tab: moved **`What's New`** above `Updates` + `System Overview`, and placed **`Community & Support`** and **`Credits & Licenses`** side-by-side in 2 columns.
+- Restored original support labels (`Donate / Support`, `Sponsor-Polar.sh`) while keeping the OpenRemote Polar.sh checkout link.
+
+### Fixed
+- Removed duplicate `WoL MAC: Wake-on-LAN MAC:` prefix on the **Overview** card.
+- Fixed Settings card reference in `SECURITY.md` (`Security & Access`), stale pre-release wording in `README.md`/`winget/README.md`, and `CONTRIBUTING.md` architecture list (`x64 or x86`).
+- Prevented accidental 280ms touch-hold drag when clicking inside the TrackPad with a PC mouse.
+
 ## [0.0.1] - 2026-12-26
 
 Initial public release of **OpenRemote** — a free, open-source, zero-cloud local network (Wi-Fi / LAN) Windows PC remote control server and mobile/browser PWA client.
