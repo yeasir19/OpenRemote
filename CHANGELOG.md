@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [0.0.1] - 2026-12-26
 
-Initial public release of **OpenRemote** — a free, open-source, zero-cloud local Wi-Fi Windows PC remote control server and mobile/browser PWA client.
+Initial public release of **OpenRemote** — a free, open-source, zero-cloud local network (Wi-Fi / LAN) Windows PC remote control server and mobile/browser PWA client.
 
 ### Added
 - **Unified Windows Desktop App (`OpenRemote.exe`):**
@@ -14,7 +14,7 @@ Initial public release of **OpenRemote** — a free, open-source, zero-cloud loc
   - Five full sidebar tabs (`Overview`, `Remotes`, `Settings`, `Logs`, `About`) plus a matching footer **`Exit OpenRemote`** button with an in-app exit confirmation dialog.
   - Brand-new minimalist gradient squircle **`logo.png`** (`512×512`) and multi-resolution **`app.ico`** (`16–256px`).
   - Header controls: live status pill, **`Start`/`Stop`**, **`Reload`**, and primary **`Open Remote`**.
-  - **Overview:** Branded Level-H QR pairing card, Wi-Fi address with copy icon, Firewall setup helper, WoL MAC address with step-by-step tooltip, **`PC Snapshot`** (CPU/RAM progress bars, network speed, uptime), and height-matched scrollable **`Devices`** list with bin-icon per-device revoke.
+  - **Overview:** Branded Level-H QR pairing card, network address (Wi-Fi / LAN) with copy icon, Firewall setup helper, WoL MAC address with step-by-step tooltip, **`PC Snapshot`** (CPU/RAM progress bars, network speed, uptime), and height-matched scrollable **`Devices`** list with bin-icon per-device revoke.
   - **Compact 2-Column Settings:** `Connection & Startup`, `Security & Access`, `TrackPad & Input`, and `Quick Apps Launcher` with demo placeholders and wrapping `?` tooltips.
   - **Persistent Logs:** Daily rolling files (`openremote-YYYY-MM-DD.log`, 90-day retention) loaded across restarts, **`Level`**, **`Time` (`12h`, `1d`, `15d`, `30d`, `All` default)**, **`Copy`**, **`Download`**, and typewriter-animated search — with filter preferences saved automatically.
   - **Custom Remotes Builder:** Full-width 3-column remote pack grid aligned with the custom `.json` editor, hot-reload, JSON formatting, and inline feedback.
@@ -34,4 +34,4 @@ Initial public release of **OpenRemote** — a free, open-source, zero-cloud loc
 - **Security & Packaging Foundation:**
   - `PBKDF2-SHA256` auth, 180-day SHA-256-hashed trusted device sessions (`HttpOnly; SameSite=Strict` cookies), IP rate limiting, optional self-signed HTTPS/TLS, and `Private,Domain` Windows Firewall rules.
   - Administrator elevation (`requireAdministrator`) for Task Manager/UIPI input support and elevated Task Scheduler logon startup (`OpenRemote`).
-  - Complete GitHub & WinGet foundation: MIT license, `PRIVACY.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `THIRD-PARTY-NOTICES.md`, CI/Release workflows, Inno Setup 6 installer script, and validated WinGet manifest templates.
+  - Complete GitHub & WinGet foundation: MIT license, `PRIVACY.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `THIRD-PARTY-NOTICES.md`, CI/Release workflows, Inno Setup 6 installer script, and validated WinGet manifests.

@@ -548,7 +548,7 @@ public partial class MainWindow : Window
             UpdateStatusPill("Running", true, null);
             if (ToggleServerBtn.IsChecked != true)
                 ToggleServerBtn.IsChecked = true;
-            ToggleServerBtn.ToolTip = "Stop the Wi-Fi server";
+            ToggleServerBtn.ToolTip = "Stop the local server";
         }
         else
         {
@@ -556,7 +556,7 @@ public partial class MainWindow : Window
             UpdateStatusPill(stoppedLabel, false, _app.WebHost.LastError);
             if (ToggleServerBtn.IsChecked != false)
                 ToggleServerBtn.IsChecked = false;
-            ToggleServerBtn.ToolTip = "Start the Wi-Fi server";
+            ToggleServerBtn.ToolTip = "Start the local server";
         }
 
         if (ClientUrlBox.Text != clientUrl)
@@ -573,9 +573,7 @@ public partial class MainWindow : Window
             ? "Wi-Fi / LAN: " + string.Join("  |  ", ips.Select(a => $"{a.Name}: {a.IpAddress}"))
             : "No active Wi-Fi or LAN connection.";
         _primaryMac = primary?.MacAddress ?? string.Empty;
-        MacText.Text = !string.IsNullOrWhiteSpace(_primaryMac)
-            ? $"Wake-on-LAN MAC: {_primaryMac}"
-            : string.Empty;
+        MacText.Text = !string.IsNullOrWhiteSpace(_primaryMac) ? _primaryMac : string.Empty;
         CopyMacBtn.Visibility = !string.IsNullOrWhiteSpace(_primaryMac) ? Visibility.Visible : Visibility.Collapsed;
 
         if (_firewallCheckPort != cfg.HttpPort || DateTimeOffset.UtcNow - _lastFirewallCheck > TimeSpan.FromSeconds(16))
@@ -1094,7 +1092,7 @@ public partial class MainWindow : Window
         if (!string.IsNullOrEmpty(ClientUrlBox.Text))
         {
             System.Windows.Clipboard.SetText(ClientUrlBox.Text);
-            FlashButtonTooltip(CopyUrlBtn, "Copied!", "Copy Wi-Fi URL");
+            FlashButtonTooltip(CopyUrlBtn, "Copied!", "Copy network URL");
         }
     }
 

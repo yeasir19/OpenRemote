@@ -70,7 +70,7 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Messages]
 WelcomeLabel1=Welcome to {#MyAppName}
-WelcomeLabel2=This will install {#MyAppName} v{#MyAppVersion} ({#Arch}) on your PC.%n%nEverything is built in — no extra .NET runtime installation required. Windows Firewall rules (Private & Domain networks only) will be configured automatically so your phone can connect over Wi-Fi right away.
+WelcomeLabel2=This will install {#MyAppName} v{#MyAppVersion} ({#Arch}) on your PC.%n%nEverything is built in — no extra .NET runtime installation required. Windows Firewall rules (Private & Domain networks only) will be configured automatically so your phone or browser can connect over your local network (Wi-Fi / LAN) right away.
 
 [Tasks]
 Name: "desktopicon"; Description: "Create a Desktop shortcut for OpenRemote"; GroupDescription: "Shortcuts:"; Check: not IsUpgrade

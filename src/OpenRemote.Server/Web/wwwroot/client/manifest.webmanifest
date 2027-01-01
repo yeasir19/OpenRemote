@@ -1,7 +1,7 @@
 {
   "name": "OpenRemote",
   "short_name": "OpenRemote",
-  "description": "Free local Wi-Fi Windows PC remote control app",
+  "description": "Free local network (Wi-Fi / LAN) Windows PC remote control app",
   "start_url": "/client/",
   "scope": "/client/",
   "display": "standalone",

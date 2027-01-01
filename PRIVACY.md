@@ -3,7 +3,7 @@
 **Effective Date:** December 25, 2026  
 **Project:** [OpenRemote](https://github.com/yeasir19/OpenRemote)
 
-OpenRemote is a free, open-source local Wi-Fi PC remote-control server and mobile/browser client for Windows 10 and Windows 11. Your privacy is fundamental to how OpenRemote is built: **OpenRemote does not collect, transmit, or sell any telemetry, analytics, or personal data.**
+OpenRemote is a free, open-source local network (Wi-Fi / LAN) PC remote-control server and mobile/browser client for Windows 10 and Windows 11. Your privacy is fundamental to how OpenRemote is built: **OpenRemote does not collect, transmit, or sell any telemetry, analytics, or personal data.**
 
 ---
 
@@ -27,7 +27,7 @@ All configuration, paired device records, logs, and optional TLS certificates re
 
 ## 3. Network Communication
 
-- **Local Wi-Fi Server (TCP `9710`):** Serves the mobile/browser remote client (`/client`), WebSocket input channel, and MJPEG live screen stream over HTTP (or self-signed HTTPS when enabled). Traffic stays strictly within your local network unless you manually expose ports on your router.
+- **Local Network Server (TCP `9710`):** Serves the mobile/browser remote client (`/client`), WebSocket input channel, and MJPEG live screen stream over HTTP (or self-signed HTTPS when enabled). Traffic stays strictly within your local network (Wi-Fi / LAN) unless you manually expose ports on your router.
 - **LAN Auto-Discovery (UDP `9711`):** When enabled, responds to local broadcast discovery probes (`OPENREMOTE_DISCOVER`) with server name, version, HTTP port, local IPs, and whether authentication is required.
 - **Wake-on-LAN:** Sends a standard 102-byte UDP magic packet on your local network only when you trigger it.
 - **Optional GitHub Update Checks:** OpenRemote queries the public GitHub Releases API (`https://api.github.com/repos/yeasir19/OpenRemote/releases/latest`) on startup and periodically to check whether a newer release is available and verify SHA-256 installer checksums. No personally identifying data is sent in update requests.

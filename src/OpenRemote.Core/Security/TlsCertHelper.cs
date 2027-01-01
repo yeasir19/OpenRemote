@@ -7,7 +7,7 @@ using OpenRemote.Core.Network;
 namespace OpenRemote.Core.Security;
 
 /// <summary>
-/// Generates and caches a persistent self-signed X.509 certificate for optional local Wi-Fi HTTPS/WSS.
+/// Generates and caches a persistent self-signed X.509 certificate for optional local network (Wi-Fi / LAN) HTTPS/WSS.
 /// </summary>
 public static class TlsCertHelper
 {

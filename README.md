@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="src/OpenRemote.Server/Assets/logo.png" alt="OpenRemote Logo — Free Local Wi-Fi PC Remote Control for Windows 10 and 11" width="96" />
+  <img src="src/OpenRemote.Server/Assets/logo.png" alt="OpenRemote Logo — Free Local Network (Wi-Fi / LAN) PC Remote Control for Windows 10 and 11" width="96" />
 </p>
 
 <h1 align="center">OpenRemote</h1>
@@ -30,7 +30,7 @@
 
 ---
 
-**OpenRemote** (`v0.0.1`) is a free, open-source `.NET 10` local Wi-Fi remote-control server for **Windows 10 and Windows 11** with an installable mobile/browser PWA client (`/client`) — **zero paywalls, zero cloud accounts, zero telemetry, and zero external NuGet dependencies**.
+**OpenRemote** (`v0.0.1`) is a free, open-source `.NET 10` local network (Wi-Fi / LAN) remote-control server for **Windows 10 and Windows 11** with an installable mobile/browser PWA client (`/client`) — **zero paywalls, zero cloud accounts, zero telemetry, and zero external NuGet dependencies**.
 
 ---
 
@@ -60,7 +60,7 @@
 
 ## Download & Install
 
-Once published, grab the latest Windows installers from **[GitHub Releases](https://github.com/yeasir19/OpenRemote/releases/latest)**:
+Grab the latest Windows installers from **[GitHub Releases](https://github.com/yeasir19/OpenRemote/releases/latest)**:
 
 | Installer | Requirements | Best For |
 | :--- | :--- | :--- |
@@ -69,7 +69,7 @@ Once published, grab the latest Windows installers from **[GitHub Releases](http
 
 Both installers are **fully self-contained** (zero extra downloads) and **automatically allow Windows Firewall** rules (`TCP 9710` & `UDP 9711`, Private/Domain profiles only).
 
-> **WinGet (planned):** Manifest templates are ready in [`winget/`](winget/) for submission as `OpenRemote.OpenRemote` after the first GitHub Release.
+> **WinGet:** Manifest files are validated and ready in [`winget/`](winget/) for submission to `microsoft/winget-pkgs` as `OpenRemote.OpenRemote`.
 
 Verify download integrity in PowerShell:
 ```powershell
@@ -82,8 +82,8 @@ Get-FileHash .\OpenRemote-Setup-x64.exe -Algorithm SHA256
 
 ### Unified Windows Desktop App (`OpenRemote.exe`)
 - **Modern Dark Indigo-Slate UI:** Five clean sidebar tabs (`Overview`, `Remotes`, `Settings`, `Logs`, `About`), uniform button sizing, minimalist squircle logo, and a matching footer **`Exit OpenRemote`** button with in-app exit confirmation.
-- **QR Code Pairing & Overview:** Pure C# ISO/IEC 18004 Level-H QR generator with centered `OpenRemote` badge, Wi-Fi URL copy icon, Firewall helper, WoL MAC guide tooltip, **`PC Snapshot`** (CPU, RAM, network, uptime), and height-matched scrollable **`Devices`** list with per-device revoke.
-- **Header Controls:** Live status pill, **`Start`/`Stop`**, **`Reload`**, and primary **`Open Remote`**.
+- **QR Code Pairing & Overview:** Pure C# ISO/IEC 18004 Level-H QR generator with centered `OpenRemote` badge, network URL copy icon, Firewall helper, WoL MAC guide tooltip, **`PC Snapshot`** (CPU, RAM, network, uptime), and height-matched scrollable **`Devices`** list with per-device revoke.
+- **Header Controls:** Live status pill, animated **`ON`/`OFF`** toggle switch, **`Reload`**, and primary **`Open Remote`**.
 - **Compact 2-Column Settings:** `Connection & Startup`, `Security & Access`, `TrackPad & Input`, and `Quick Apps Launcher` with demo placeholders and wrapping `?` tooltips.
 - **Persistent Time-Filtered Logs:** Daily rolling logs (`openremote-YYYY-MM-DD.log`, 90-day retention) loaded across restarts, **`Level`**, **`Time` (`12h`, `1d`, `15d`, `30d`, `All`)**, **`Copy`**, **`Download`**, and typewriter-animated search — with saved filter preferences.
 - **Custom Remotes Builder:** Full-width 3-column remote pack grid aligned with the `.json` editor, hot-reload, JSON formatting, and inline feedback.
@@ -117,7 +117,7 @@ OpenRemote/
 │   └── screenshots/                # README screenshots (Desktop & Web Client)
 ├── installer/                      # Inno Setup 6 installer script (OpenRemote.iss)
 ├── scripts/                        # Build-Installer.ps1 (Full & Slim, x64 & x86)
-├── winget/                         # WinGet manifest templates & submission guide
+├── winget/                         # WinGet manifests & submission guide
 ├── src/
 │   ├── OpenRemote.Core/            # Config, Interop, IPC, Logging, Network, Remotes, Security
 │   └── OpenRemote.Server/          # WPF Desktop App + Kestrel HTTP/HTTPS/WS/MJPEG Server

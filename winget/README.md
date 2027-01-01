@@ -1,6 +1,6 @@
 # WinGet Submission Guide (`OpenRemote.OpenRemote`)
 
-These manifest files are pre-configured templates matching `OpenSMB`'s WinGet submission setup. **Do not submit them until your first GitHub Release (`v0.0.1`) is live.**
+These manifest files are validated and ready for submission to `microsoft/winget-pkgs` for the live **`v0.0.1`** release.
 
 ## Checklist Before Submitting the First PR to `microsoft/winget-pkgs`
 

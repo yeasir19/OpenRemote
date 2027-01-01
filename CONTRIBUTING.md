@@ -5,7 +5,7 @@ Thank you for your interest in contributing to **OpenRemote**!
 ## Getting Started
 
 ### Prerequisites
-- Windows 10 or Windows 11 (x64)
+- Windows 10 or Windows 11 (x64 or x86)
 - [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
 - Optional: [Inno Setup 6](https://jrsoftware.org/isdl.php) (to compile Windows installers)
 

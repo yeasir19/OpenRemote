@@ -39,7 +39,7 @@ public static class FirewallHelper
             bool found = p.ExitCode == 0 && Regex.IsMatch(output, $@"\b{httpPort}\b");
             return found
                 ? new FirewallStatus(true, TcpRuleName, $"Inbound TCP port {httpPort} allowed (Private/Domain).")
-                : new FirewallStatus(false, TcpRuleName, $"Rule missing for TCP {httpPort}. Click 'Allow in Firewall' (set Wi-Fi network to Private if phone still cannot connect).");
+                : new FirewallStatus(false, TcpRuleName, $"Rule missing for TCP {httpPort}. Click 'Allow in Firewall' (set your network profile to Private if devices still cannot connect).");
         }
         catch (Exception ex)
         {

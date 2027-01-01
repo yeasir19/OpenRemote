@@ -563,7 +563,7 @@
             <!-- Uniform Height=32 Action Controls with Icons & ToolTips -->
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
               <ToggleButton x:Name="ToggleServerBtn" Click="OnToggleServer" Style="{StaticResource AnimatedPowerSwitch}"
-                            Margin="0,0,10,0" ToolTip="Start or stop the Wi-Fi server"
+                            Margin="0,0,10,0" ToolTip="Start or stop the local server"
                             AutomationProperties.Name="Toggle OpenRemote server"/>
               <Button Click="OnRestartServer" Style="{StaticResource DarkBtn}" Margin="0,0,8,0" MinWidth="84" ToolTip="Reload server &amp; auto-discovery">
                 <StackPanel Orientation="Horizontal">
@@ -596,7 +596,7 @@
               <StackPanel>
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
                   <TextBlock Text="Pair a Device" FontSize="15" FontWeight="SemiBold"/>
-                  <Border Style="{StaticResource HelpDot}" ToolTip="Connect your phone to the same Wi-Fi, then scan the QR code with your phone camera.">
+                  <Border Style="{StaticResource HelpDot}" ToolTip="Connect your phone or device to the same local network (Wi-Fi / LAN), then scan the QR code or open the address.">
                     <TextBlock Style="{StaticResource HelpDotText}"/>
                   </Border>
                 </StackPanel>
@@ -606,7 +606,7 @@
                     <Image x:Name="QrImage" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
                   </Border>
                   <StackPanel Width="236" VerticalAlignment="Center">
-                    <TextBlock Text="WI-FI ADDRESS" Style="{StaticResource SectionLabel}"/>
+                    <TextBlock Text="NETWORK ADDRESS" Style="{StaticResource SectionLabel}"/>
                     <Grid Margin="0,0,0,14">
                       <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
@@ -614,7 +614,7 @@
                         <ColumnDefinition Width="Auto"/>
                       </Grid.ColumnDefinitions>
                       <TextBox Grid.Column="0" x:Name="ClientUrlBox" IsReadOnly="True" Style="{StaticResource DarkBox}" Foreground="{StaticResource SkyBrush}" FontWeight="SemiBold"/>
-                      <Button Grid.Column="2" x:Name="CopyUrlBtn" Click="OnCopyUrl" Style="{StaticResource IconBtn}" ToolTip="Copy Wi-Fi URL">
+                      <Button Grid.Column="2" x:Name="CopyUrlBtn" Click="OnCopyUrl" Style="{StaticResource IconBtn}" ToolTip="Copy network URL">
                         <Path Data="M9,9 L19,9 L19,21 L9,21 Z M5,15 L5,3 L15,3" Stroke="{StaticResource TextBrush}" StrokeThickness="1.7" StrokeLineJoin="Round" Width="14" Height="14" Stretch="Uniform"/>
                       </Button>
                     </Grid>
@@ -622,13 +622,13 @@
                     <TextBlock Text="FIREWALL" Style="{StaticResource SectionLabel}"/>
                     <TextBlock x:Name="FirewallText" Text="Checking firewall..." FontSize="12" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,0,0,8"/>
                     <Button x:Name="FirewallBtn" Content="Allow in Firewall" Click="OnFixFirewall" Style="{StaticResource PrimaryBtn}" HorizontalAlignment="Left" Padding="12,0"
-                            ToolTip="Adds Windows Firewall rules so phones on your private Wi-Fi can reach this PC."/>
+                            ToolTip="Adds Windows Firewall rules so devices on your private network (Wi-Fi / LAN) can reach this PC."/>
                   </StackPanel>
                 </WrapPanel>
 
                 <Border Height="1" Background="{StaticResource BorderBrushSubtle}" Margin="0,4,0,12"/>
                 <TextBlock Text="NETWORK ADAPTER" Style="{StaticResource SectionLabel}" Margin="0,0,0,4"/>
-                <TextBlock x:Name="AdaptersText" Text="Detecting Wi-Fi..." FontSize="12" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"/>
+                <TextBlock x:Name="AdaptersText" Text="Detecting network..." FontSize="12" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"/>
                 <StackPanel Orientation="Horizontal" Margin="0,8,0,0" VerticalAlignment="Center">
                   <TextBlock Text="WoL MAC:" FontSize="11" Foreground="{StaticResource SubtleTextBrush}" VerticalAlignment="Center" Margin="0,0,5,0"/>
                   <TextBlock x:Name="MacText" Text="" FontSize="11.5" Foreground="{StaticResource SkyBrush}" FontFamily="Consolas" VerticalAlignment="Center"/>
@@ -863,8 +863,8 @@
                     <Border Style="{StaticResource HelpDot}" ToolTip="Uses Task Scheduler (Admin) at logon so Task Manager input works."><TextBlock Style="{StaticResource HelpDotText}"/></Border>
                   </StackPanel>
                   <StackPanel Orientation="Horizontal">
-                    <CheckBox x:Name="EnableDiscCheck" Content="Wi-Fi auto-discovery"/>
-                    <Border Style="{StaticResource HelpDot}" ToolTip="Lets companion apps discover this PC on local Wi-Fi."><TextBlock Style="{StaticResource HelpDotText}"/></Border>
+                    <CheckBox x:Name="EnableDiscCheck" Content="Network auto-discovery (LAN)"/>
+                    <Border Style="{StaticResource HelpDot}" ToolTip="Lets companion apps discover this PC on your local network (Wi-Fi / LAN)."><TextBlock Style="{StaticResource HelpDotText}"/></Border>
                   </StackPanel>
                 </StackPanel>
               </Border>
@@ -875,7 +875,7 @@
                   <TextBlock Text="SECURITY &amp; ACCESS" Style="{StaticResource SectionLabel}"/>
                   <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
                     <CheckBox x:Name="EnableHttpsCheck" Content="Enable HTTPS (self-signed TLS)"/>
-                    <Border Style="{StaticResource HelpDot}" ToolTip="Encrypts Wi-Fi traffic using a local self-signed certificate."><TextBlock Style="{StaticResource HelpDotText}"/></Border>
+                    <Border Style="{StaticResource HelpDot}" ToolTip="Encrypts local network traffic using a local self-signed certificate."><TextBlock Style="{StaticResource HelpDotText}"/></Border>
                   </StackPanel>
                   <Grid Margin="0,0,0,8">
                     <Grid.ColumnDefinitions>
@@ -886,7 +886,7 @@
                     <StackPanel Grid.Column="0">
                       <StackPanel Orientation="Horizontal">
                         <TextBlock Text="Lock Mode" FontSize="11" Foreground="{StaticResource MutedBrush}"/>
-                        <Border Style="{StaticResource HelpDot}" ToolTip="No PIN: open on Wi-Fi. Shared PIN: one PIN. Accounts: username &amp; password."><TextBlock Style="{StaticResource HelpDotText}"/></Border>
+                        <Border Style="{StaticResource HelpDot}" ToolTip="No PIN: open on local network. Shared PIN: one PIN. Accounts: username &amp; password."><TextBlock Style="{StaticResource HelpDotText}"/></Border>
                       </StackPanel>
                       <ComboBox x:Name="SecurityBox" Style="{StaticResource DarkCombo}" Margin="0,4,0,0" SelectionChanged="OnSecurityModeChanged">
                         <ComboBoxItem Content="No PIN" Tag="none"/>
@@ -1090,7 +1090,7 @@
                       <TextBlock x:Name="AboutVersionBadge" Text="v0.0.1" FontSize="11" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
                     </Border>
                   </StackPanel>
-                  <TextBlock Text="Turn any Windows PC into a fast local Wi-Fi TrackPad, full keyboard, media remote, and screen viewer"
+                  <TextBlock Text="Turn any Windows PC into a fast local network (Wi-Fi / LAN) TrackPad, full keyboard, media remote, and screen viewer"
                              FontSize="12" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,7,0,10"/>
                   <WrapPanel>
                     <Border Style="{StaticResource PillBadge}" Background="#1E2E4A" BorderBrush="#3B82F6" Margin="0,0,6,4">
@@ -1181,7 +1181,7 @@
               <Border Grid.Column="0" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrushSubtle}" BorderThickness="1" CornerRadius="12" Padding="16">
                 <StackPanel>
                   <TextBlock Text="Community &amp; Support" FontSize="14.5" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
-                  <TextBlock Text="Free and open-source local Wi-Fi PC remote control built for home desks, creators, offices, and teams."
+                  <TextBlock Text="Free and open-source local network (Wi-Fi / LAN) PC remote control built for home desks, creators, offices, and teams."
                              FontSize="12" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,5,0,12"/>
                   <WrapPanel>
                     <Button Content="GitHub Repository" Click="OnOpenGitHubRepo" Style="{StaticResource PrimaryBtn}" Margin="0,0,8,4"/>

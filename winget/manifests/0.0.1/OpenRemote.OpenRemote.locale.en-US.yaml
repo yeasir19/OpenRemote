@@ -1,4 +1,3 @@
-# Created as a template for microsoft/winget-pkgs submission
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.9.0.schema.json
 
 PackageIdentifier: OpenRemote.OpenRemote
@@ -14,9 +13,9 @@ PackageUrl: https://github.com/yeasir19/OpenRemote
 License: MIT
 LicenseUrl: https://github.com/yeasir19/OpenRemote/blob/main/LICENSE
 Copyright: Copyright (c) 2026 OpenRemote Contributors
-ShortDescription: Free, open-source local Wi-Fi Windows PC remote control with TrackPad, Keyboard, Live Screen, Media, Files, and System Monitor.
+ShortDescription: Free, open-source local network (Wi-Fi / LAN) Windows PC remote control with TrackPad, Keyboard, Live Screen, Media, Files, and System Monitor.
 Description: |-
-  OpenRemote turns your phone or browser into a zero-cloud Windows PC remote control over local Wi-Fi.
+  OpenRemote turns your phone or browser into a zero-cloud Windows PC remote control over your local network (Wi-Fi / LAN).
   It features a unified tabbed dark desktop control panel with branded QR code pairing, System Tray controls,
   multi-device session management, optional PIN/user authentication (PBKDF2-SHA256), and optional self-signed HTTPS.
   The installable PWA mobile client includes a TrackPad, full PC keyboard (with smart Win key), live MJPEG multi-monitor
