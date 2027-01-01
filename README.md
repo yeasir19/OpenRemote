@@ -76,6 +76,8 @@ Verify download integrity in PowerShell:
 Get-FileHash .\OpenRemote-Setup-x64.exe -Algorithm SHA256
 ```
 
+> **Windows SmartScreen / Smart App Control:** Release `v0.0.1` installers are currently **unsigned** while we apply for free open-source code signing through **SignPath Foundation** (see [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md)). Always verify the SHA-256 hash against the matching `.sha256` asset on the [GitHub Releases](https://github.com/yeasir19/OpenRemote/releases/latest) page. On Windows 11 PCs with **Smart App Control** enabled, unsigned apps are blocked until signed; you can also build and run directly from source below.
+
 ---
 
 ## Key Features (`v0.0.1`)
@@ -130,6 +132,7 @@ OpenRemote/
 ├── OpenRemote.sln
 ├── CHANGELOG.md
 ├── CODE_OF_CONDUCT.md
+├── CODE_SIGNING_POLICY.md          # Code signing policy (SignPath Foundation)
 ├── CONTRIBUTING.md
 ├── LICENSE
 ├── PRIVACY.md
@@ -171,4 +174,5 @@ Requires [Inno Setup 6](https://jrsoftware.org/isdl.php) (auto-installed via Win
 
 - Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF_CONDUCT.md).
 - To report a security issue, please follow [SECURITY.md](SECURITY.md).
+- For release integrity and code signing details, see [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md).
 - Licensed under the **[MIT License](LICENSE)** — see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for platform details.
