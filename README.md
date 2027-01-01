@@ -34,6 +34,30 @@
 
 ---
 
+## Screenshots
+
+<table>
+  <tr>
+    <th align="center">Desktop — Overview</th>
+    <th align="center">Desktop — Remotes</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="docs/screenshots/Overview.png" alt="OpenRemote Desktop Overview — QR Pairing, PC Snapshot &amp; Paired Devices" width="100%" />
+    </td>
+    <td align="center">
+      <img src="docs/screenshots/Remotes.png" alt="OpenRemote Desktop Remotes — Built-in &amp; Custom Remote Packs" width="100%" />
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <strong>Mobile / Browser Client — TrackPad &amp; Shortcuts</strong><br /><br />
+  <img src="docs/screenshots/WebClient.png" alt="OpenRemote Web Client — TrackPad, Live Typing &amp; Shortcuts" width="440" />
+</p>
+
+---
+
 ## Download & Install
 
 Once published, grab the latest Windows installers from **[GitHub Releases](https://github.com/yeasir19/OpenRemote/releases/latest)**:
@@ -89,6 +113,8 @@ Get-FileHash .\OpenRemote-Setup-x64.exe -Algorithm SHA256
 ```text
 OpenRemote/
 ├── .github/                        # CI, Release, Dependabot, Issue & PR templates
+├── docs/
+│   └── screenshots/                # README screenshots (Desktop & Web Client)
 ├── installer/                      # Inno Setup 6 installer script (OpenRemote.iss)
 ├── scripts/                        # Build-Installer.ps1 (Full & Slim, x64 & x86)
 ├── winget/                         # WinGet manifest templates & submission guide
