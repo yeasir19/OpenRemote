@@ -6,9 +6,9 @@
     <Deterministic>true</Deterministic>
     <Product>OpenRemote</Product>
     <Company>OpenRemote</Company>
-    <Version>0.0.2</Version>
-    <AssemblyVersion>0.0.2.0</AssemblyVersion>
-    <FileVersion>0.0.2.0</FileVersion>
+    <Version>0.0.3</Version>
+    <AssemblyVersion>0.0.3.0</AssemblyVersion>
+    <FileVersion>0.0.3.0</FileVersion>
     <Authors>OpenRemote Contributors</Authors>
     <Copyright>Copyright (c) 2026 OpenRemote Contributors</Copyright>
     <Description>Free, open-source local network (Wi-Fi / LAN) Windows PC remote-control server and mobile/browser client.</Description>

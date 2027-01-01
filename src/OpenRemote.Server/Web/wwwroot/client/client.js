@@ -1755,16 +1755,6 @@
     });
 
     const onUp = (e) => {
-      if (isPcLocked) {
-        e.preventDefault();
-        const btn = buttonNameFromEvent(e);
-        if (heldMouseButtons.has(btn)) {
-          heldMouseButtons.delete(btn);
-          sendWs({ type: "mouseup", button: btn });
-        }
-        return;
-      }
-
       if (!pts.has(e.pointerId)) return;
       pts.delete(e.pointerId);
       if (pts.size === 0) {

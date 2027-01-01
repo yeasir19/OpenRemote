@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Imaging;
+using System.Runtime.InteropServices;
 using System.IO;
 using System.Windows.Forms;
 using static OpenRemote.Core.Interop.Win32Native;
@@ -100,6 +101,7 @@ public sealed class PowerController
         using (var g = Graphics.FromImage(full))
         {
             g.CopyFromScreen(bounds.Location, Point.Empty, bounds.Size);
+            DrawCursorOverlay(g, bounds);
         }
 
         Bitmap target = full;
@@ -126,6 +128,55 @@ public sealed class PowerController
         finally
         {
             resized?.Dispose();
+        }
+    }
+
+    private static void DrawCursorOverlay(Graphics g, Rectangle bounds)
+    {
+        try
+        {
+            var ci = new Win32Native.CURSORINFO { cbSize = Marshal.SizeOf<Win32Native.CURSORINFO>() };
+            if (!Win32Native.GetCursorInfo(ref ci) ||
+                (ci.flags & Win32Native.CURSOR_SHOWING) == 0 ||
+                ci.hCursor == IntPtr.Zero)
+            {
+                return;
+            }
+
+            int hotX = 0;
+            int hotY = 0;
+            if (Win32Native.GetIconInfo(ci.hCursor, out var iconInfo))
+            {
+                try
+                {
+                    hotX = iconInfo.xHotspot;
+                    hotY = iconInfo.yHotspot;
+                }
+                finally
+                {
+                    if (iconInfo.hbmMask != IntPtr.Zero) Win32Native.DeleteObject(iconInfo.hbmMask);
+                    if (iconInfo.hbmColor != IntPtr.Zero) Win32Native.DeleteObject(iconInfo.hbmColor);
+                }
+            }
+
+            int cx = ci.ptScreenPos.X - bounds.X - hotX;
+            int cy = ci.ptScreenPos.Y - bounds.Y - hotY;
+            if (cx < -64 || cy < -64 || cx > bounds.Width + 64 || cy > bounds.Height + 64)
+                return;
+
+            IntPtr hdc = g.GetHdc();
+            try
+            {
+                Win32Native.DrawIconEx(hdc, cx, cy, ci.hCursor, 0, 0, 0, IntPtr.Zero, Win32Native.DI_NORMAL);
+            }
+            finally
+            {
+                g.ReleaseHdc(hdc);
+            }
+        }
+        catch
+        {
+            // Ignore cursor draw errors on locked/headless desktops so screen capture still succeeds
         }
     }
 

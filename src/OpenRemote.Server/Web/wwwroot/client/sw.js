@@ -1,4 +1,4 @@
-const CACHE_NAME = "openremote-client-v22";
+const CACHE_NAME = "openremote-client-v23";
 const SHELL_URLS = [
   "/client/",
   "/client/index.html",

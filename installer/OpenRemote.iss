@@ -5,7 +5,7 @@
 ; Pass /DArch=x64 or /DArch=x86 and optional /DSlimBuild to ISCC.exe
 
 #define MyAppName "OpenRemote"
-#define MyAppVersion "0.0.2"
+#define MyAppVersion "0.0.3"
 #define MyAppPublisher "OpenRemote"
 #define MyAppExeName "OpenRemote.exe"
 #define MyAppId "{{D5516780-156F-4AE0-8A1D-DD4CE3815C1D}"

@@ -521,7 +521,7 @@
                 <TextBlock Text="Exit OpenRemote" VerticalAlignment="Center" FontWeight="SemiBold"/>
               </StackPanel>
             </Button>
-            <TextBlock x:Name="FooterVersionText" Text="Version 0.0.2" FontSize="10.5" Foreground="{StaticResource SubtleTextBrush}" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+            <TextBlock x:Name="FooterVersionText" Text="Version 0.0.3" FontSize="10.5" Foreground="{StaticResource SubtleTextBrush}" HorizontalAlignment="Center" Margin="0,6,0,0"/>
           </StackPanel>
         </Grid>
       </Border>
@@ -1087,7 +1087,7 @@
                   <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock Text="OpenRemote" FontSize="20" FontWeight="Bold" Foreground="{StaticResource TextBrush}" VerticalAlignment="Center"/>
                     <Border Background="#4F46E5" Height="22" CornerRadius="6" Padding="8,0" Margin="10,0,0,0" VerticalAlignment="Center">
-                      <TextBlock x:Name="AboutVersionBadge" Text="v0.0.2" FontSize="11" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
+                      <TextBlock x:Name="AboutVersionBadge" Text="v0.0.3" FontSize="11" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
                     </Border>
                   </StackPanel>
                   <TextBlock Text="Turn any Windows PC into a fast local network (Wi-Fi / LAN) TrackPad, full keyboard, media remote, and screen viewer"
@@ -1115,20 +1115,20 @@
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
                   <TextBlock Text="What's New" FontSize="14.5" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" VerticalAlignment="Center"/>
                   <Border Background="#15352C" Height="20" CornerRadius="5" Padding="8,0" Margin="8,0,0,0" VerticalAlignment="Center">
-                    <TextBlock x:Name="AboutWhatsNewBadge" Text="v0.0.2" FontSize="10.5" FontWeight="Bold" Foreground="#6EE7B7" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="AboutWhatsNewBadge" Text="v0.0.3" FontSize="10.5" FontWeight="Bold" Foreground="#6EE7B7" VerticalAlignment="Center"/>
                   </Border>
                 </StackPanel>
                 <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource MutedBrush}" LineHeight="18" Margin="0,1">
-                  <Run Text="• Desktop PC Mode on TrackPad:" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
-                  <Run Text=" New mouse-only PC Mode (Pointer Lock) for unlimited PC-to-PC cursor movement, real Left/Right/Middle click &amp; drag, and mouse-wheel scrolling — phone/tablet touch UX stays untouched."/>
+                  <Run Text="• Live Screen Cursor Overlay:" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                  <Run Text=" Remote PC's live Windows mouse pointer (arrow, I-beam, hand, resize) is now drawn inside screen preview and MJPEG live frames."/>
                 </TextBlock>
                 <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource MutedBrush}" LineHeight="18" Margin="0,3,0,1">
-                  <Run Text="• Animated Controls &amp; Transitions:" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
-                  <Run Text=" Rectangular rolling ON/OFF power toggle with spring settle, character-by-character pull-up Running/Stopped status pill, and smooth directional window switch animations (Desktop + Web Client)."/>
+                  <Run Text="• Fixed Live Tap Click Regression:" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                  <Run Text=" Removed an out-of-scope TrackPad lock check inside screen preview pan/zoom that blocked Tap Click in v0.0.2."/>
                 </TextBlock>
                 <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource MutedBrush}" LineHeight="18" Margin="0,3,0,0">
-                  <Run Text="• Layout &amp; Polish:" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
-                  <Run Text=" What's New moved above Updates &amp; System Overview, 2-column Community/Credits row, fixed duplicate WoL MAC label, and clearer 'local network (Wi-Fi / LAN)' wording across the app."/>
+                  <Run Text="• PerMonitorV2 DPI Fix:" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                  <Run Text=" Added PerMonitorV2 DPI awareness in app.manifest so scaled (125%–200%) and mixed-DPI monitors capture full-screen without black borders and map clicks accurately."/>
                 </TextBlock>
               </StackPanel>
             </Border>

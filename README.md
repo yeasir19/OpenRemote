@@ -30,7 +30,7 @@
 
 ---
 
-**OpenRemote** (`v0.0.2`) is a free, open-source `.NET 10` local network (Wi-Fi / LAN) remote-control server for **Windows 10 and Windows 11** with an installable mobile/browser PWA client (`/client`) — **zero paywalls, zero cloud accounts, zero telemetry, and zero external NuGet dependencies**.
+**OpenRemote** (`v0.0.3`) is a free, open-source `.NET 10` local network (Wi-Fi / LAN) remote-control server for **Windows 10 and Windows 11** with an installable mobile/browser PWA client (`/client`) — **zero paywalls, zero cloud accounts, zero telemetry, and zero external NuGet dependencies**.
 
 ---
 
@@ -78,7 +78,7 @@ Get-FileHash .\OpenRemote-Setup-x64.exe -Algorithm SHA256
 
 ---
 
-## Key Features (`v0.0.2`)
+## Key Features (`v0.0.3`)
 
 ### Unified Windows Desktop App (`OpenRemote.exe`)
 - **Modern Dark Indigo-Slate UI:** Five clean sidebar tabs (`Overview`, `Remotes`, `Settings`, `Logs`, `About`), uniform button sizing, minimalist squircle logo, and a matching footer **`Exit OpenRemote`** button with in-app exit confirmation.
@@ -95,7 +95,7 @@ Get-FileHash .\OpenRemote-Setup-x64.exe -Algorithm SHA256
   - **Tap** `Ctrl`/`Shift`/`Alt` once to select, tap again to deselect (no accidental lock on double-tap).
   - **Long-press (`450ms`)** to hold/lock (`*`) until tapped again.
   - **Smart `⊞ Win` key:** tap for Start Menu, long-press to hold `Win+` combos (e.g., `Win+Shift+S`).
-- **Live Screen Preview:** Multi-monitor selector (defaults to Primary), **MJPEG live stream** (cleanly disconnects on stop/tab switch), **HD/Fast quality**, **unlimited zoom & pan**, **`Tap Click`**, **`Save`** (works in Live mode too), and **`Fullscreen`**.
+- **Live Screen Preview:** Multi-monitor selector (defaults to Primary), **MJPEG live stream** with **live remote mouse pointer overlay** (PerMonitorV2 DPI-aware across scaled/mixed-DPI monitors), **HD/Fast quality**, **unlimited zoom & pan**, **`Tap Click`**, **`Save`**, and **`Fullscreen`**.
 - **Media & Now-Playing:** Gradient volume slider, playback controls, and active song/video title detection.
 - **PC Status & Running Apps:** CPU, RAM, live network speed, storage bars, battery, uptime, motherboard vendor/model, BIOS version, and Running Apps with 2-tap End/Kill.
 - **Apps, URLs & File Browser:** Lazy-loaded searchable Start Menu apps, pinned quick apps, and a **fixed-height scrollable File Browser** with SVG icon actions (`Drives`, `Up`, `Refresh`, `New Folder`, `Copy Path`, `Open`/`Launch`, `Rename`, `Delete`) and in-app input modals.
@@ -126,7 +126,7 @@ OpenRemote/
 │       └── Web/                    # Endpoints, WebSocketHandler, WebSecurity, wwwroot/client
 ├── tests/
 │   └── OpenRemote.Tests/           # Standalone unit & HTTP/WebSocket integration test suite
-├── Directory.Build.props           # Shared .NET 10 Windows settings & metadata (v0.0.2)
+├── Directory.Build.props           # Shared .NET 10 Windows settings & metadata (v0.0.3)
 ├── OpenRemote.sln
 ├── CHANGELOG.md
 ├── CODE_OF_CONDUCT.md

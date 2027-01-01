@@ -4,6 +4,15 @@ All notable changes to **OpenRemote** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.3] - 2027-01-01
+
+### Added
+- **Live Remote Mouse Cursor Overlay:** Draws the active Windows cursor (`GetCursorInfo` + `GetIconInfo` + `DrawIconEx` with full GDI handle cleanup) inside screen preview and MJPEG live frames.
+
+### Fixed
+- **Live Screen `Tap Click` Regression (`v0.0.2`):** Removed a stray `isPcLocked` check inside `bindPanZoom`'s `pointerup` handler in `client.js` that threw a `ReferenceError` on click (`sw.js` → `openremote-client-v23`).
+- **Scaled / Mixed-DPI Half-Screen Capture:** Added `PerMonitorV2` DPI awareness in `app.manifest` so `Screen.Bounds`, `CopyFromScreen`, cursor overlay, and `Tap Click` coordinates align in physical pixels without black borders.
+
 ## [0.0.2] - 2027-01-01
 
 ### Added
