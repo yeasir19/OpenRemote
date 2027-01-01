@@ -956,41 +956,49 @@
               </StackPanel>
             </Border>
 
-            <!-- Community & Support (matching OpenSMB) -->
-            <Border Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrushSubtle}" BorderThickness="1" CornerRadius="12" Padding="16" Margin="0,0,0,12">
-              <StackPanel>
-                <TextBlock Text="Community &amp; Support" FontSize="14.5" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
-                <TextBlock Text="Free and open-source local Wi-Fi PC remote control built for home desks, creators, offices, and teams."
-                           FontSize="12" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,5,0,12"/>
-                <WrapPanel>
-                  <Button Content="GitHub Repository" Click="OnOpenGitHubRepo" Style="{StaticResource PrimaryBtn}" Margin="0,0,8,4"/>
-                  <Button Content="Report Bug / Request Feature" Click="OnOpenGitHubIssues" Style="{StaticResource DarkBtn}" Margin="0,0,8,4"/>
-                  <Button Content="Power-User Pack" Click="OnOpenSponsor" Style="{StaticResource DarkBtn}" Foreground="#FDE68A" Margin="0,0,0,4"
-                          ToolTip="Optional downloadable preset remotes &amp; setup guides bundle on Polar.sh"/>
-                </WrapPanel>
-              </StackPanel>
-            </Border>
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="*"/>
+              </Grid.ColumnDefinitions>
 
-            <Border Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrushSubtle}" BorderThickness="1" CornerRadius="12" Padding="16">
-              <StackPanel>
-                <TextBlock Text="Credits &amp; Licenses" FontSize="14.5" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" Margin="0,0,0,8"/>
-                <TextBlock FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,1.5">
-                  <Run Text="• OpenRemote:"/><Run Text=" MIT License" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
-                </TextBlock>
-                <TextBlock FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,1.5">
-                  <Run Text="• Core Stack:"/><Run Text=" .NET 10, ASP.NET Core Kestrel, WPF, WebSockets, MJPEG" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
-                </TextBlock>
-                <TextBlock FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,1.5">
-                  <Run Text="• Security Stack:"/><Run Text=" PBKDF2-SHA256, SHA-256 session tokens, optional self-signed TLS (HTTPS)" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
-                </TextBlock>
-                <TextBlock FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,1.5">
-                  <Run Text="• QR &amp; Interop:"/><Run Text=" Pure C# ISO/IEC 18004 Level-H QR encoder, Win32 SendInput &amp; Core Audio COM" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
-                </TextBlock>
-                <TextBlock FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,1.5">
-                  <Run Text="• Installer Packaging:"/><Run Text=" Inno Setup 6" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
-                </TextBlock>
-              </StackPanel>
-            </Border>
+              <!-- Community & Support (matching OpenSMB) -->
+              <Border Grid.Column="0" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrushSubtle}" BorderThickness="1" CornerRadius="12" Padding="16">
+                <StackPanel>
+                  <TextBlock Text="Community &amp; Support" FontSize="14.5" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                  <TextBlock Text="Free and open-source local Wi-Fi PC remote control built for home desks, creators, offices, and teams."
+                             FontSize="12" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,5,0,12"/>
+                  <WrapPanel>
+                    <Button Content="GitHub Repository" Click="OnOpenGitHubRepo" Style="{StaticResource PrimaryBtn}" Margin="0,0,8,4"/>
+                    <Button Content="Report Bug / Request Feature" Click="OnOpenGitHubIssues" Style="{StaticResource DarkBtn}" Margin="0,0,8,4"/>
+                    <Button Content="Donate / Support" Click="OnOpenSponsor" Style="{StaticResource DarkBtn}" Foreground="#FDE68A" Margin="0,0,0,4"
+                            ToolTip="Support OpenRemote development via Polar.sh"/>
+                  </WrapPanel>
+                </StackPanel>
+              </Border>
+
+              <Border Grid.Column="2" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrushSubtle}" BorderThickness="1" CornerRadius="12" Padding="16">
+                <StackPanel>
+                  <TextBlock Text="Credits &amp; Licenses" FontSize="14.5" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" Margin="0,0,0,8"/>
+                  <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,1.5">
+                    <Run Text="• OpenRemote:"/><Run Text=" MIT License" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                  </TextBlock>
+                  <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,1.5">
+                    <Run Text="• Core Stack:"/><Run Text=" .NET 10, ASP.NET Core Kestrel, WPF, WebSockets, MJPEG" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                  </TextBlock>
+                  <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,1.5">
+                    <Run Text="• Security Stack:"/><Run Text=" PBKDF2-SHA256, SHA-256 session tokens, optional self-signed TLS (HTTPS)" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                  </TextBlock>
+                  <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,1.5">
+                    <Run Text="• QR &amp; Interop:"/><Run Text=" Pure C# ISO/IEC 18004 Level-H QR encoder, Win32 SendInput &amp; Core Audio COM" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                  </TextBlock>
+                  <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,1.5">
+                    <Run Text="• Installer Packaging:"/><Run Text=" Inno Setup 6" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                  </TextBlock>
+                </StackPanel>
+              </Border>
+            </Grid>
           </StackPanel>
         </ScrollViewer>
       </Grid>

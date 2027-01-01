@@ -22,7 +22,7 @@
     <img src="https://img.shields.io/badge/License-MIT-38BDF8.svg" alt="MIT License" />
   </a>
   <a href="https://buy.polar.sh/polar_cl_vkP6pbY4of6mlt0KkdBwbD54l95a2UcpZsmp921e52Q">
-    <img src="https://img.shields.io/badge/Power--User%20Pack-Polar.sh-EC4899.svg" alt="OpenRemote Power-User Pack" />
+    <img src="https://img.shields.io/badge/Sponsor-Polar.sh-EC4899.svg" alt="Sponsor OpenRemote" />
   </a>
   <img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(x64%20%26%20x86)-6366F1.svg" alt="Windows 10/11 x64 &amp; x86" />
   <img src="https://img.shields.io/badge/.NET-10.0-8B5CF6.svg" alt=".NET 10" />
